@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/*
+  تطوير design tokens, generated with the ui-ux-pro-max skill (design-system/tatweer/MASTER.md):
+  navy primary (night), professional blue for actions (fuchsia-brand, legacy name), slate text,
+  light sky tint for highlights on navy (saffron, legacy name). Amber marks "waiting for approval".
+*/
+
+@theme {
+  --color-night: #0f172a;
+  --color-night-soft: #1e293b;
+  --color-paper: #f8fafc;
+  --color-saffron: #7dd3fc;
+  --color-saffron-deep: #0369a1;
+  --color-saffron-soft: #e0f2fe;
+  --color-approval: #b45309;
+
+  --color-fuchsia-brand: #0369a1;
+  --color-fuchsia-deep: #075985;
+  --color-blush: #bae6fd;
+  --color-petal: #e0f2fe;
+  --color-mist: #f1f5f9;
+  --color-ink: #020617;
+  --color-ink-soft: #334155;
+  --color-muted: #475569;
+  --color-line: #e2e8f0;
+  --color-leaf: #0369a1;
+  --color-ok: #15803d;
+  --color-warn: #b45309;
+  --color-err: #b91c1c;
+
+  --font-sans: var(--font-body), "Segoe UI", Tahoma, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), sans-serif;
+  --radius-card: 1rem;
+  --shadow-soft: 0 20px 25px rgb(0 0 0 / 0.15);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+* {
+  min-width: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-fuchsia-brand);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ui-ux-pro-max checklist: visible focus on dark surfaces, pointer on every clickable element. */
+.bg-night :focus-visible {
+  outline-color: #ffffff;
+}
+
+a,
+button,
+summary,
+[role="button"],
+label[for],
+select {
+  cursor: pointer;
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow: var(--shadow-card);
+}
+
+/* Kept for old markup: headlines are now one colour (no accented words). */
+.text-gradient {
+  color: inherit;
+}
+
+/* Section fade-ups removed: the hero order feed is the page's one motion moment. */
+.reveal {
+  opacity: 1;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes grow-bar {
+  from { transform: scaleY(0); }
+}
+@keyframes shimmer {
+  100% { transform: translateX(-100%); }
+}
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #ecebf3;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+/* Hero order feed: items arrive one after another, once. */
+@keyframes order-in {
+  from { opacity: 0; transform: translateY(-14px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.order-in {
+  opacity: 0;
+  animation: order-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .order-in { opacity: 1; animation: none; }
+}

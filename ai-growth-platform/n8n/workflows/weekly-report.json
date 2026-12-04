@@ -1,0 +1,210 @@
+{
+  "name": "Numu · Weekly report",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                0
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "name": "Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0876e6a4-a65f-52fc-87dc-17e4f8934a6d"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds and signs a run_skill call for \"sales-analytics\". Requires NODE_FUNCTION_ALLOW_BUILTIN=crypto\n// and the env vars PLATFORM_URL and N8N_WEBHOOK_SECRET on the n8n server.\nconst crypto = require('crypto');\nconst start = $('Trigger').first().json.body ?? $('Trigger').first().json;\nconst prev = $input.first().json ?? {};\nconst input = { ...(start.context ?? {}), ...((start.inputs ?? {})['sales-analytics'] ?? {}) };\n\nif (prev.ok === false) throw new Error('Previous skill failed: ' + prev.code);\nconst body = JSON.stringify({ action: 'run_skill', skillId: 'sales-analytics', organizationId: start.organizationId, input });\nconst ts = Math.floor(Date.now() / 1000).toString();\nconst sig = crypto.createHmac('sha256', $env.N8N_WEBHOOK_SECRET).update(ts + '.' + body).digest('hex');\nreturn [{ json: { body, ts, sig } }];"
+      },
+      "name": "Sign sales-analytics",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "a195c195-eb22-52dd-8deb-5108b6a85549"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PLATFORM_URL }}/api/webhooks/n8n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-numu-timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "x-numu-signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": false,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Run sales-analytics",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        0
+      ],
+      "id": "90c92531-7403-5f8a-86f3-431085235925"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds and signs a run_skill call for \"growth-reporter\". Requires NODE_FUNCTION_ALLOW_BUILTIN=crypto\n// and the env vars PLATFORM_URL and N8N_WEBHOOK_SECRET on the n8n server.\nconst crypto = require('crypto');\nconst start = $('Trigger').first().json.body ?? $('Trigger').first().json;\nconst prev = $input.first().json ?? {};\nconst input = { ...(start.context ?? {}), ...((start.inputs ?? {})['growth-reporter'] ?? {}) };\n\nif (prev.ok === false) throw new Error('Previous skill failed: ' + prev.code);\nconst body = JSON.stringify({ action: 'run_skill', skillId: 'growth-reporter', organizationId: start.organizationId, input });\nconst ts = Math.floor(Date.now() / 1000).toString();\nconst sig = crypto.createHmac('sha256', $env.N8N_WEBHOOK_SECRET).update(ts + '.' + body).digest('hex');\nreturn [{ json: { body, ts, sig } }];"
+      },
+      "name": "Sign growth-reporter",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        0
+      ],
+      "id": "50c55d3d-0a55-575a-85d6-856a9e8dc80e"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PLATFORM_URL }}/api/webhooks/n8n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-numu-timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "x-numu-signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": false,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Run growth-reporter",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        0
+      ],
+      "id": "0d7b7993-0675-51a9-bd0b-4f92a8d3f570"
+    },
+    {
+      "parameters": {
+        "content": "Runs weekly. Replace the schedule trigger's payload with a step that loads active organizations and their real metrics. With no connected data the report says so instead of showing numbers.\nCalls back POST {PLATFORM_URL}/api/webhooks/n8n with an HMAC signature (N8N_WEBHOOK_SECRET). The platform records every run and creates approval requests; this workflow never publishes or sends anything.",
+        "height": 200,
+        "width": 420
+      },
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "id": "16c9c6ec-a955-594f-866b-c5f7cfa110f6"
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sign sales-analytics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign sales-analytics": {
+      "main": [
+        [
+          {
+            "node": "Run sales-analytics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run sales-analytics": {
+      "main": [
+        [
+          {
+            "node": "Sign growth-reporter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign growth-reporter": {
+      "main": [
+        [
+          {
+            "node": "Run growth-reporter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "note": "Generated for the Numu growth platform. Not yet tested against a live n8n instance."
+  }
+}

@@ -1,0 +1,362 @@
+{
+  "name": "Numu · Project kickoff",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "project-kickoff",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "project-kickoff",
+      "id": "6877687d-6e75-515a-9a66-57317bffc132"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds and signs a run_skill call for \"store-auditor\". Requires NODE_FUNCTION_ALLOW_BUILTIN=crypto\n// and the env vars PLATFORM_URL and N8N_WEBHOOK_SECRET on the n8n server.\nconst crypto = require('crypto');\nconst start = $('Trigger').first().json.body ?? $('Trigger').first().json;\nconst prev = $input.first().json ?? {};\nconst input = { ...(start.context ?? {}), ...((start.inputs ?? {})['store-auditor'] ?? {}) };\n\nif (prev.ok === false) throw new Error('Previous skill failed: ' + prev.code);\nconst body = JSON.stringify({ action: 'run_skill', skillId: 'store-auditor', organizationId: start.organizationId, input });\nconst ts = Math.floor(Date.now() / 1000).toString();\nconst sig = crypto.createHmac('sha256', $env.N8N_WEBHOOK_SECRET).update(ts + '.' + body).digest('hex');\nreturn [{ json: { body, ts, sig } }];"
+      },
+      "name": "Sign store-auditor",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "d94c831e-e79b-528e-b435-88f47b608274"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PLATFORM_URL }}/api/webhooks/n8n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-numu-timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "x-numu-signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": false,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Run store-auditor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        0
+      ],
+      "id": "56ea90bf-3bb5-5af3-89c0-e59d2060779f"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds and signs a run_skill call for \"market-research\". Requires NODE_FUNCTION_ALLOW_BUILTIN=crypto\n// and the env vars PLATFORM_URL and N8N_WEBHOOK_SECRET on the n8n server.\nconst crypto = require('crypto');\nconst start = $('Trigger').first().json.body ?? $('Trigger').first().json;\nconst prev = $input.first().json ?? {};\nconst input = { ...(start.context ?? {}), ...((start.inputs ?? {})['market-research'] ?? {}) };\n\nif (prev.ok === false) throw new Error('Previous skill failed: ' + prev.code);\nconst body = JSON.stringify({ action: 'run_skill', skillId: 'market-research', organizationId: start.organizationId, input });\nconst ts = Math.floor(Date.now() / 1000).toString();\nconst sig = crypto.createHmac('sha256', $env.N8N_WEBHOOK_SECRET).update(ts + '.' + body).digest('hex');\nreturn [{ json: { body, ts, sig } }];"
+      },
+      "name": "Sign market-research",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        0
+      ],
+      "id": "dad17a01-1dbe-5a1d-aae1-960bcb86623d"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PLATFORM_URL }}/api/webhooks/n8n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-numu-timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "x-numu-signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": false,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Run market-research",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        0
+      ],
+      "id": "e095a221-2ea6-5183-a44c-d7a1660f9dd5"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds and signs a run_skill call for \"competitor-intelligence\". Requires NODE_FUNCTION_ALLOW_BUILTIN=crypto\n// and the env vars PLATFORM_URL and N8N_WEBHOOK_SECRET on the n8n server.\nconst crypto = require('crypto');\nconst start = $('Trigger').first().json.body ?? $('Trigger').first().json;\nconst prev = $input.first().json ?? {};\nconst input = { ...(start.context ?? {}), ...((start.inputs ?? {})['competitor-intelligence'] ?? {}) };\n\nif (prev.ok === false) throw new Error('Previous skill failed: ' + prev.code);\nconst body = JSON.stringify({ action: 'run_skill', skillId: 'competitor-intelligence', organizationId: start.organizationId, input });\nconst ts = Math.floor(Date.now() / 1000).toString();\nconst sig = crypto.createHmac('sha256', $env.N8N_WEBHOOK_SECRET).update(ts + '.' + body).digest('hex');\nreturn [{ json: { body, ts, sig } }];"
+      },
+      "name": "Sign competitor-intelligence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "1fd17d28-5d0d-5e6a-b8d4-f5a32683a666"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PLATFORM_URL }}/api/webhooks/n8n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-numu-timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "x-numu-signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": false,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Run competitor-intelligence",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1340,
+        0
+      ],
+      "id": "996cf8e4-db38-5046-b521-af19bca09ad5"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds and signs a run_skill call for \"customer-persona\". Requires NODE_FUNCTION_ALLOW_BUILTIN=crypto\n// and the env vars PLATFORM_URL and N8N_WEBHOOK_SECRET on the n8n server.\nconst crypto = require('crypto');\nconst start = $('Trigger').first().json.body ?? $('Trigger').first().json;\nconst prev = $input.first().json ?? {};\nconst input = { ...(start.context ?? {}), ...((start.inputs ?? {})['customer-persona'] ?? {}) };\n\nif (prev.ok === false) throw new Error('Previous skill failed: ' + prev.code);\nconst body = JSON.stringify({ action: 'run_skill', skillId: 'customer-persona', organizationId: start.organizationId, input });\nconst ts = Math.floor(Date.now() / 1000).toString();\nconst sig = crypto.createHmac('sha256', $env.N8N_WEBHOOK_SECRET).update(ts + '.' + body).digest('hex');\nreturn [{ json: { body, ts, sig } }];"
+      },
+      "name": "Sign customer-persona",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        0
+      ],
+      "id": "3b8d26df-1a93-50cf-af1a-687eb615c2d4"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PLATFORM_URL }}/api/webhooks/n8n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-numu-timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "x-numu-signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": false,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Run customer-persona",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1780,
+        0
+      ],
+      "id": "ab26c1b6-646a-51a1-898f-b925e0f06c5f"
+    },
+    {
+      "parameters": {
+        "content": "Day 1-5 diagnosis. Trigger payload: { organizationId, context: {businessName, industry, products...}, inputs: { '<skill-id>': {...} } }.\nCalls back POST {PLATFORM_URL}/api/webhooks/n8n with an HMAC signature (N8N_WEBHOOK_SECRET). The platform records every run and creates approval requests; this workflow never publishes or sends anything.",
+        "height": 200,
+        "width": 420
+      },
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "id": "831d65d8-feb5-5536-8041-cdbe69c33130"
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sign store-auditor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign store-auditor": {
+      "main": [
+        [
+          {
+            "node": "Run store-auditor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run store-auditor": {
+      "main": [
+        [
+          {
+            "node": "Sign market-research",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign market-research": {
+      "main": [
+        [
+          {
+            "node": "Run market-research",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run market-research": {
+      "main": [
+        [
+          {
+            "node": "Sign competitor-intelligence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign competitor-intelligence": {
+      "main": [
+        [
+          {
+            "node": "Run competitor-intelligence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run competitor-intelligence": {
+      "main": [
+        [
+          {
+            "node": "Sign customer-persona",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign customer-persona": {
+      "main": [
+        [
+          {
+            "node": "Run customer-persona",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "note": "Generated for the Numu growth platform. Not yet tested against a live n8n instance."
+  }
+}

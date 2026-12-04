@@ -1,0 +1,283 @@
+{
+  "name": "Numu · Strategy build",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "strategy-build",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "strategy-build",
+      "id": "12df4724-7eed-5efd-8b32-734bd139b903"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds and signs a run_skill call for \"sales-strategy\". Requires NODE_FUNCTION_ALLOW_BUILTIN=crypto\n// and the env vars PLATFORM_URL and N8N_WEBHOOK_SECRET on the n8n server.\nconst crypto = require('crypto');\nconst start = $('Trigger').first().json.body ?? $('Trigger').first().json;\nconst prev = $input.first().json ?? {};\nconst input = { ...(start.context ?? {}), ...((start.inputs ?? {})['sales-strategy'] ?? {}) };\n\nif (prev.ok === false) throw new Error('Previous skill failed: ' + prev.code);\nconst body = JSON.stringify({ action: 'run_skill', skillId: 'sales-strategy', organizationId: start.organizationId, input });\nconst ts = Math.floor(Date.now() / 1000).toString();\nconst sig = crypto.createHmac('sha256', $env.N8N_WEBHOOK_SECRET).update(ts + '.' + body).digest('hex');\nreturn [{ json: { body, ts, sig } }];"
+      },
+      "name": "Sign sales-strategy",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "74c11de8-308c-5de0-bc3b-e7ba6a75399d"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PLATFORM_URL }}/api/webhooks/n8n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-numu-timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "x-numu-signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": false,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Run sales-strategy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        0
+      ],
+      "id": "16c6c98d-abeb-5a27-abc5-d50223134d52"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds and signs a run_skill call for \"offer-builder\". Requires NODE_FUNCTION_ALLOW_BUILTIN=crypto\n// and the env vars PLATFORM_URL and N8N_WEBHOOK_SECRET on the n8n server.\nconst crypto = require('crypto');\nconst start = $('Trigger').first().json.body ?? $('Trigger').first().json;\nconst prev = $input.first().json ?? {};\nconst input = { ...(start.context ?? {}), ...((start.inputs ?? {})['offer-builder'] ?? {}) };\n\nif (prev.ok === false) throw new Error('Previous skill failed: ' + prev.code);\nconst body = JSON.stringify({ action: 'run_skill', skillId: 'offer-builder', organizationId: start.organizationId, input });\nconst ts = Math.floor(Date.now() / 1000).toString();\nconst sig = crypto.createHmac('sha256', $env.N8N_WEBHOOK_SECRET).update(ts + '.' + body).digest('hex');\nreturn [{ json: { body, ts, sig } }];"
+      },
+      "name": "Sign offer-builder",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        0
+      ],
+      "id": "b4c25fce-f2cf-5d1f-b352-5e4ec948253d"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PLATFORM_URL }}/api/webhooks/n8n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-numu-timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "x-numu-signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": false,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Run offer-builder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        0
+      ],
+      "id": "bd55c630-0cfe-5074-9e20-938543e21808"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds and signs a run_skill call for \"campaign-planner\". Requires NODE_FUNCTION_ALLOW_BUILTIN=crypto\n// and the env vars PLATFORM_URL and N8N_WEBHOOK_SECRET on the n8n server.\nconst crypto = require('crypto');\nconst start = $('Trigger').first().json.body ?? $('Trigger').first().json;\nconst prev = $input.first().json ?? {};\nconst input = { ...(start.context ?? {}), ...((start.inputs ?? {})['campaign-planner'] ?? {}) };\ninput['strategy'] = JSON.stringify(prev.output ?? {});\nif (prev.ok === false) throw new Error('Previous skill failed: ' + prev.code);\nconst body = JSON.stringify({ action: 'run_skill', skillId: 'campaign-planner', organizationId: start.organizationId, input });\nconst ts = Math.floor(Date.now() / 1000).toString();\nconst sig = crypto.createHmac('sha256', $env.N8N_WEBHOOK_SECRET).update(ts + '.' + body).digest('hex');\nreturn [{ json: { body, ts, sig } }];"
+      },
+      "name": "Sign campaign-planner",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "dbc3ee7c-80cc-598b-9072-d6d894fed084"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PLATFORM_URL }}/api/webhooks/n8n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-numu-timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "x-numu-signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": false,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Run campaign-planner",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1340,
+        0
+      ],
+      "id": "eb16dd9a-ea62-587c-a743-6587ec7b61bd"
+    },
+    {
+      "parameters": {
+        "content": "Day 6-10. sales-strategy needs inputs['sales-strategy'].research (summaries of the diagnosis runs). campaign-planner receives the strategy output automatically.\nCalls back POST {PLATFORM_URL}/api/webhooks/n8n with an HMAC signature (N8N_WEBHOOK_SECRET). The platform records every run and creates approval requests; this workflow never publishes or sends anything.",
+        "height": 200,
+        "width": 420
+      },
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "id": "e3b65fc8-9c7e-520a-be63-a627a1bd78ef"
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sign sales-strategy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign sales-strategy": {
+      "main": [
+        [
+          {
+            "node": "Run sales-strategy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run sales-strategy": {
+      "main": [
+        [
+          {
+            "node": "Sign offer-builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign offer-builder": {
+      "main": [
+        [
+          {
+            "node": "Run offer-builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run offer-builder": {
+      "main": [
+        [
+          {
+            "node": "Sign campaign-planner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign campaign-planner": {
+      "main": [
+        [
+          {
+            "node": "Run campaign-planner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "note": "Generated for the Numu growth platform. Not yet tested against a live n8n instance."
+  }
+}
