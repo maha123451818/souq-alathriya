@@ -1,26 +1,125 @@
 @import "tailwindcss";
 
+/*
+  VOICE: premium, calm, feminine-confident SaaS agency
+  IDEA: a growing garden: data blooms into sales; flowers and leaves drift in light
+  PICTURE: 3D petals and leaves (Three.js) + ThreeUI fields tinted fuchsia
+  COLOUR and TYPE: white ground, fuchsia #d1166f, soft pink #fde7f1, warm grays; Readex Pro
+  LAYOUT: generous white space, rounded glass cards, one idea per band
+*/
+
+@theme {
+  --color-fuchsia-brand: #d1166f;
+  --color-fuchsia-deep: #a50d56;
+  --color-blush: #f6b8d3;
+  --color-petal: #fde7f1;
+  --color-mist: #fff6fa;
+  --color-ink: #1d1720;
+  --color-ink-soft: #4a4250;
+  --color-muted: #776e7d;
+  --color-line: #efe4ea;
+  --color-leaf: #6f9a7e;
+  --color-ok: #15803d;
+  --color-warn: #b45309;
+  --color-err: #b91c1c;
+  --font-sans: var(--font-readex), "Segoe UI", Tahoma, sans-serif;
+  --radius-card: 1.5rem;
+  --shadow-soft: 0 20px 60px -30px rgb(209 22 111 / 0.35);
+  --shadow-card: 0 1px 2px rgb(29 23 32 / 0.04), 0 12px 32px -18px rgb(29 23 32 / 0.18);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+* {
+  min-width: 0;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+  line-height: 1.25;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-fuchsia-brand);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow: var(--shadow-card);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-fuchsia-deep), var(--color-fuchsia-brand) 45%, #ec6aa8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes grow-bar {
+  from { transform: scaleY(0); }
+}
+@keyframes shimmer {
+  100% { transform: translateX(-100%); }
+}
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #f4edf1;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
 }
