@@ -1,0 +1,204 @@
+{
+  "name": "Numu · Cart recovery drafts",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cart-recovery",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "cart-recovery",
+      "id": "602b8be0-3183-5a06-9d25-9439ab50e53a"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds and signs a run_skill call for \"cart-recovery\". Requires NODE_FUNCTION_ALLOW_BUILTIN=crypto\n// and the env vars PLATFORM_URL and N8N_WEBHOOK_SECRET on the n8n server.\nconst crypto = require('crypto');\nconst start = $('Trigger').first().json.body ?? $('Trigger').first().json;\nconst prev = $input.first().json ?? {};\nconst input = { ...(start.context ?? {}), ...((start.inputs ?? {})['cart-recovery'] ?? {}) };\n\nif (prev.ok === false) throw new Error('Previous skill failed: ' + prev.code);\nconst body = JSON.stringify({ action: 'run_skill', skillId: 'cart-recovery', organizationId: start.organizationId, input });\nconst ts = Math.floor(Date.now() / 1000).toString();\nconst sig = crypto.createHmac('sha256', $env.N8N_WEBHOOK_SECRET).update(ts + '.' + body).digest('hex');\nreturn [{ json: { body, ts, sig } }];"
+      },
+      "name": "Sign cart-recovery",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "ca4661e5-04e7-5c77-934c-028f2b49d95e"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PLATFORM_URL }}/api/webhooks/n8n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-numu-timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "x-numu-signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": false,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Run cart-recovery",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        0
+      ],
+      "id": "82b50a12-2416-54ff-83c3-fc52a1a35ab8"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds and signs a run_skill call for \"whatsapp-followup\". Requires NODE_FUNCTION_ALLOW_BUILTIN=crypto\n// and the env vars PLATFORM_URL and N8N_WEBHOOK_SECRET on the n8n server.\nconst crypto = require('crypto');\nconst start = $('Trigger').first().json.body ?? $('Trigger').first().json;\nconst prev = $input.first().json ?? {};\nconst input = { ...(start.context ?? {}), ...((start.inputs ?? {})['whatsapp-followup'] ?? {}) };\n\nif (prev.ok === false) throw new Error('Previous skill failed: ' + prev.code);\nconst body = JSON.stringify({ action: 'run_skill', skillId: 'whatsapp-followup', organizationId: start.organizationId, input });\nconst ts = Math.floor(Date.now() / 1000).toString();\nconst sig = crypto.createHmac('sha256', $env.N8N_WEBHOOK_SECRET).update(ts + '.' + body).digest('hex');\nreturn [{ json: { body, ts, sig } }];"
+      },
+      "name": "Sign whatsapp-followup",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        0
+      ],
+      "id": "05cb840b-45fb-5d57-93b9-b5a7c833e76c"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PLATFORM_URL }}/api/webhooks/n8n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-numu-timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "x-numu-signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": false,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Run whatsapp-followup",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        0
+      ],
+      "id": "cdb3eebe-c1f3-5946-adde-b8cbcb810049"
+    },
+    {
+      "parameters": {
+        "content": "Writes recovery sequences and WhatsApp templates as drafts for approval. Sending requires an approved template, a verified WhatsApp Business connection and customer opt-in, handled outside this workflow.\nCalls back POST {PLATFORM_URL}/api/webhooks/n8n with an HMAC signature (N8N_WEBHOOK_SECRET). The platform records every run and creates approval requests; this workflow never publishes or sends anything.",
+        "height": 200,
+        "width": 420
+      },
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "id": "3c97cd38-9157-51e1-8275-3316d1a1f936"
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sign cart-recovery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign cart-recovery": {
+      "main": [
+        [
+          {
+            "node": "Run cart-recovery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run cart-recovery": {
+      "main": [
+        [
+          {
+            "node": "Sign whatsapp-followup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign whatsapp-followup": {
+      "main": [
+        [
+          {
+            "node": "Run whatsapp-followup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "note": "Generated for the Numu growth platform. Not yet tested against a live n8n instance."
+  }
+}
