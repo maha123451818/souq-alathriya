@@ -7,6 +7,7 @@ import { Icon } from "@/components/ui/icons";
 import { Sparkline } from "@/components/visuals/charts";
 import { fill, formatDate, formatNumber } from "@/lib/utils";
 import { TaskToggle } from "@/components/portal/task-toggle";
+import { ThreeUIVisual } from "@/components/visuals/threeui";
 
 export default async function PortalHome() {
   const { user } = await requireClient();
@@ -27,6 +28,7 @@ export default async function PortalHome() {
   return (
     <div className="grid gap-6">
       <section className="relative overflow-hidden rounded-[2rem] bg-night p-6 text-white sm:p-8">
+        <ThreeUIVisual kind="ribbon" className="pointer-events-none !absolute inset-y-0 end-0 hidden w-1/2 !bg-transparent opacity-70 mix-blend-screen md:block" />
         <div className="relative max-w-xl">
           <p className="text-white/80">{fill(o.welcome, { name: user.name })}</p>
           <h1 className="mt-1 text-3xl font-bold sm:text-4xl">{project ? fill(o.dayOf, { day }) : t.portal.tasks.emptyBody}</h1>

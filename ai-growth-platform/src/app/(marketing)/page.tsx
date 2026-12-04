@@ -6,6 +6,7 @@ import { CardStack } from "@/components/skiper/card-stack";
 import { StickyCards } from "@/components/skiper/sticky-cards";
 import { HoverExpand } from "@/components/skiper/hover-expand";
 import { AreaChart } from "@/components/visuals/charts";
+import { ThreeUIVisual } from "@/components/visuals/threeui";
 
 const channels = ["Instagram", "TikTok", "WhatsApp", "Snapchat", "Meta Ads", "Google Ads"];
 
@@ -40,34 +41,36 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero: the headline and a stack of real-looking ads you can swipe. */}
-      <section className="overflow-hidden bg-paper">
+      <section className="relative isolate overflow-hidden bg-night text-white">
+        <ThreeUIVisual kind="stream" className="!absolute inset-0 -z-10" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-l from-night via-night/85 to-night/40" />
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-12 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:pb-28 lg:pt-20">
           <div>
-            <h1 className="text-[2.9rem] font-extrabold leading-[1.15] text-ink sm:text-[5rem] sm:leading-[1.1]">
+            <h1 className="text-[2.9rem] font-extrabold leading-[1.15] text-white sm:text-[5rem] sm:leading-[1.1]">
               {h.title} {h.titleAccent}
             </h1>
-            <p className="mt-8 max-w-xl text-lg leading-[1.9] text-ink-soft sm:text-xl">{h.subtitle}</p>
+            <p className="mt-8 max-w-xl text-lg leading-[1.9] text-white/75 sm:text-xl">{h.subtitle}</p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <ButtonLink href="/audit" size="lg">
+              <ButtonLink href="/audit" size="lg" variant="gold">
                 {h.ctaPrimary}
               </ButtonLink>
-              <ButtonLink href="/program" size="lg" variant="secondary">
+              <ButtonLink href="/program" size="lg" variant="ghost" className="border-2 border-white/60 text-white hover:bg-white/10 hover:text-white">
                 {h.ctaSecondary}
               </ButtonLink>
             </div>
-            <ul className="mt-14 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-[15px] font-medium text-muted" dir="ltr" aria-label={h.channels}>
+            <ul className="mt-14 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-[15px] font-medium text-white/70" dir="ltr" aria-label={h.channels}>
               {channels.map((c) => (
                 <li key={c}>{c}</li>
               ))}
             </ul>
           </div>
           <div className="flex flex-col items-center">
-            <CardStack labels={h.posters.controls} label={h.posters.label}
+            <CardStack dark labels={h.posters.controls} label={h.posters.label}
               slides={h.posters.items.map((p, i) => (
                 <Poster key={p.title} item={p} i={i} brand={t.common.brand} />
               ))}
             />
-            <p className="mt-8 text-sm text-muted">{h.posters.hint}</p>
+            <p className="mt-8 text-sm text-white/60">{h.posters.hint}</p>
           </div>
         </div>
       </section>
@@ -151,6 +154,25 @@ export default async function HomePage() {
               fg: serviceLooks[i % serviceLooks.length][1],
             }))}
           />
+        </div>
+      </section>
+
+      {/* The loop: four stages that feed each other, next to the ThreeUI orbital sphere. */}
+      <section id="how" className="bg-white px-5 py-20 sm:px-8 sm:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
+          <div>
+            <h2 className="text-3xl font-bold text-ink sm:text-[2.6rem]">{h.mechanism.title}</h2>
+            <p className="mt-4 max-w-xl text-lg text-ink-soft">{h.mechanism.subtitle}</p>
+            <ol className="mt-10 grid gap-6">
+              {h.mechanism.steps.map((s) => (
+                <li key={s.title} className="grid grid-cols-[6rem_1fr] items-baseline gap-4 border-b border-line pb-6 last:border-0">
+                  <h3 className="text-2xl font-bold text-fuchsia-brand">{s.title}</h3>
+                  <p className="text-ink-soft">{s.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <ThreeUIVisual kind="orbital" label={h.mechanism.title} className="aspect-[4/3.6] w-full rounded-3xl" />
         </div>
       </section>
 

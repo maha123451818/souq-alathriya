@@ -22,15 +22,22 @@ const loaders = {
 
 export type ThreeUIKind = keyof typeof loaders;
 
-// Brand tuning per component: night indigo with warm saffron light.
+// Brand tuning per component: navy ground with the design system's blues (#0369A1, #7DD3FC).
 const presets: Record<ThreeUIKind, Record<string, unknown>> = {
-  orbital: { hue: 40, scale: 1.05 },
+  orbital: {},
   bell: { hue: 150, brightness: 1.25, saturation: 1.2 },
   arc: {},
-  liquid: { tintHue: 330, tintAmount: 0.55, metal: 0.55, mouseAmount: 0.8 },
-  ribbon: { hue: 100, brightness: 1.1 },
-  stream: { hue: -28, saturation: 0.75, brightness: 0.9, speed: 0.55 },
+  liquid: { tintHue: 205, tintAmount: 0.6, metal: 0.6, mouseAmount: 0.8 },
+  ribbon: { hue: 0, brightness: 1.1 },
+  stream: { speed: 0.55 },
   globe: {},
+};
+// Components without a colour prop are tinted with a CSS filter instead.
+const mono = "grayscale(1) sepia(1) hue-rotate(165deg) saturate(3.2) brightness(1.05)";
+const filters: Partial<Record<ThreeUIKind, string>> = {
+  orbital: mono,
+  stream: mono,
+  globe: "hue-rotate(-35deg)",
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -79,7 +86,7 @@ export function ThreeUIVisual({
       className={cn("relative overflow-hidden bg-night", className)}
     >
       {near && (
-        <div className="absolute inset-0 [&>*]:!h-full [&>*]:!w-full">
+        <div className="absolute inset-0 [&>*]:!h-full [&>*]:!w-full" style={filters[kind] ? { filter: filters[kind] } : undefined}>
           <Component {...presets[kind]} {...props} />
         </div>
       )}

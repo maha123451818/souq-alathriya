@@ -9,6 +9,7 @@ import { getSession } from "@/lib/auth/session";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
 import { CardStack } from "@/components/skiper/card-stack";
 import { Poster } from "@/components/marketing/poster";
+import { ThreeUIVisual } from "@/components/visuals/threeui";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
@@ -26,7 +27,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
 
   return (
     <section className="grid min-h-[calc(100svh-4.5rem)] bg-paper lg:grid-cols-[1fr_1.1fr]">
-      <div className="hidden flex-col items-center justify-center gap-12 bg-night px-12 py-16 lg:flex">
+      <div className="relative isolate hidden flex-col items-center justify-center gap-12 overflow-hidden bg-night px-12 py-16 lg:flex">
+        <ThreeUIVisual kind="stream" className="!absolute inset-0 -z-10 opacity-80" />
         <CardStack dark labels={t.home.posters.controls} label={t.home.posters.label} slides={t.home.posters.items.map((p, i) => <Poster key={p.title} item={p} i={i} brand={t.common.brand} />)} />
         <p className="max-w-md text-center font-[family-name:var(--font-display)] text-2xl font-bold leading-[1.5] text-white">{t.home.rules.items[1].body}</p>
       </div>

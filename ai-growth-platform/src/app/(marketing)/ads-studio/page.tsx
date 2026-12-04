@@ -4,8 +4,7 @@ import { Card, SectionHeading } from "@/components/ui";
 import { Icon, type IconName } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
 import { Band, CtaBand, PageHero } from "@/components/marketing/blocks";
-import { CardStack } from "@/components/skiper/card-stack";
-import { Poster } from "@/components/marketing/poster";
+import { ThreeUIVisual } from "@/components/visuals/threeui";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
@@ -111,10 +110,7 @@ export default async function StudioPage() {
               ))}
             </ol>
           </div>
-          <div className="flex flex-col items-center">
-            <CardStack labels={t.home.posters.controls} label={t.home.posters.label} slides={t.home.posters.items.map((p, i) => <Poster key={p.title} item={p} i={i} brand={t.common.brand} />)} />
-            <p className="mt-8 text-sm text-muted">{t.home.posters.hint}</p>
-          </div>
+          <ThreeUIVisual kind="liquid" className="aspect-square w-full rounded-[2.5rem] shadow-(--shadow-soft)" />
         </div>
       </Band>
       <CtaBand title={t.home.cta.title} body={t.home.cta.body} button={t.home.cta.button} />

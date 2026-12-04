@@ -21,10 +21,22 @@ python3 scripts/search.py "b2b consulting professional strategy roi" --design-sy
 | Buttons: 8px radius, 2px navy outline for secondary, 200ms, lift on hover | `src/components/ui/index.tsx` |
 | Focus rings 3px, pointer cursor on every clickable element, 44px touch targets, reduced motion respected | `globals.css`, `card-stack.tsx` |
 | Carousel rules: pause/play and previous/next controls, stops on hover, focus and reduced motion | `src/components/skiper/card-stack.tsx` |
-| Anti-patterns to avoid: playful design, hidden credentials, AI purple/pink gradients | Removed the shader backgrounds and pink/purple accents |
+| Anti-patterns to avoid: playful design, hidden credentials, AI purple/pink gradients | ThreeUI visuals are tinted to the palette blues (see below); no pink/purple |
 
 The first two skill queries ("marketing agency" profiles) returned pink Brutalism. That did not fit the brief or the client's feedback, so per the skill's query contract the query was narrowed once, to the B2B Service profile above.
 
 ## Motion components
 
 Animated components come from **Skiper UI** (free tier, attribution in the footer), adapted for Arabic and our content: card stack (skiper48), sticky stacked cards (skiper16), hover-expand panels (skiper52), text roll on nav links (skiper58). See `src/components/skiper/`.
+
+## ThreeUI visuals (kept at the client's request)
+
+All recoloured to the design system's blues in `src/components/visuals/threeui.tsx` (props where the component has them, a CSS filter where it does not). Only self-contained components are used, so pages make no third-party requests.
+
+| Component | Where |
+|---|---|
+| StreamConvergence | Home hero, inner-page heroes, login, 404 |
+| OrbitalSphere | Home "how it works" loop, contact |
+| GlobeCollection (energy orb) | CTA band on every page |
+| RibbonField | Program schedule, client portal welcome card |
+| LiquidForm | Ads studio |

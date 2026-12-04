@@ -4,6 +4,7 @@ import { Badge, Card, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
 import { Band, CtaBand, PageHero } from "@/components/marketing/blocks";
+import { ThreeUIVisual } from "@/components/visuals/threeui";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
@@ -66,6 +67,7 @@ export default async function ProgramPage() {
               </table>
             </Card>
           </div>
+          <ThreeUIVisual kind="ribbon" className="hidden min-h-96 rounded-[2rem] lg:sticky lg:top-28 lg:block lg:h-[32rem]" />
         </div>
       </Band>
       <CtaBand title={t.home.cta.title} body={t.home.cta.body} button={t.home.cta.button} />

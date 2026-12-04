@@ -4,6 +4,7 @@ import { Card } from "@/components/ui";
 import { Icon } from "@/components/ui/icons";
 import { Band, PageHero } from "@/components/marketing/blocks";
 import { ContactForm } from "@/components/forms/contact-form";
+import { ThreeUIVisual } from "@/components/visuals/threeui";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
@@ -22,6 +23,7 @@ export default async function ContactPage() {
             <ContactForm t={c} common={t.common} />
           </Card>
           <div className="grid gap-6">
+            <ThreeUIVisual kind="orbital" className="min-h-64 rounded-[2rem]" />
             <Card>
               <h2 className="flex items-center gap-2 font-semibold text-ink">
                 <Icon name="calendar" className="size-5 text-fuchsia-brand" />
