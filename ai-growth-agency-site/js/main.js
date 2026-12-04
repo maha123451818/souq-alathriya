@@ -1,69 +1,80 @@
-// Mobile navigation
-const toggle = document.querySelector('.nav-toggle');
-const links = document.getElementById('nav-links');
-toggle.addEventListener('click', () => {
-  const open = links.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', open);
-});
-links.querySelectorAll('a').forEach(a =>
-  a.addEventListener('click', () => {
-    links.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-  })
-);
+{
+  const fmt = new Intl.NumberFormat('ar-SA');
 
-// Header border on scroll
-const header = document.querySelector('.site-header');
-const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+  // Mobile navigation
+  const burger = document.querySelector('.burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
 
-// Arabic-Indic number formatting
-const fmt = new Intl.NumberFormat('ar-SA');
+  // Nav background on scroll
+  const nav = document.querySelector('.nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 20);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-// Count-up numbers in the hero dashboard
-document.querySelectorAll('[data-count]').forEach(el => {
-  const target = Number(el.dataset.count);
-  const start = performance.now();
-  const dur = 1600;
-  const step = now => {
-    const p = Math.min((now - start) / dur, 1);
-    el.textContent = fmt.format(Math.round(target * (1 - Math.pow(1 - p, 3))));
-    if (p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-});
-
-// Reveal on scroll
-const revealEls = document.querySelectorAll('.card, .steps li, .plan, .faq details, .stat');
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        io.unobserve(e.target);
-      }
+  // Spotlight that follows the pointer on service tiles
+  document.querySelectorAll('.tile').forEach(tile => {
+    tile.addEventListener('pointermove', e => {
+      const r = tile.getBoundingClientRect();
+      tile.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      tile.style.setProperty('--my', `${e.clientY - r.top}px`);
     });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => { el.classList.add('reveal'); io.observe(el); });
-}
+  });
 
-// Contact form (front-end only: connect to your email/CRM service later)
-const form = document.getElementById('contact-form');
-const msg = form.querySelector('.form-msg');
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  const name = form.elements.name.value.trim();
-  const phone = form.elements.phone.value.trim();
-  msg.className = 'form-msg';
-  if (!name || !/^0?5\d{8}$/.test(phone.replace(/\s/g, ''))) {
-    msg.textContent = 'فضلاً أدخل الاسم ورقم جوال صحيح يبدأ بـ 05.';
-    msg.classList.add('err');
-    return;
+  // Count-up numbers
+  const countUp = el => {
+    const to = Number(el.dataset.to), start = performance.now(), dur = 1400;
+    const step = now => {
+      const p = Math.min((now - start) / dur, 1);
+      el.textContent = fmt.format(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  // Reveal on scroll (staggered within each parent)
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const revealer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const sibs = [...e.target.parentElement.children].filter(c => c.classList.contains('reveal'));
+        e.target.style.transitionDelay = `${Math.max(0, sibs.indexOf(e.target)) * 80}ms`;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('[data-to]').forEach(countUp);
+        revealer.unobserve(e.target);
+      });
+    }, { threshold: 0.12 });
+    items.forEach(el => revealer.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('in'));
+    document.querySelectorAll('[data-to]').forEach(el => (el.textContent = fmt.format(el.dataset.to)));
   }
-  msg.textContent = `شكراً ${name}! استلمنا طلبك وسنتواصل معك قريباً.`;
-  msg.classList.add('ok');
-  form.reset();
-});
 
-document.getElementById('year').textContent = fmt.format(new Date().getFullYear()).replace(/٬/g, '');
+  // Contact form (front-end only: connect to an email or CRM service later)
+  const form = document.getElementById('contact-form');
+  const msg = form.querySelector('.form-msg');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = form.elements.name.value.trim();
+    const phone = form.elements.phone.value.replace(/\s/g, '');
+    msg.className = 'form-msg';
+    if (!name || !/^0?5\d{8}$/.test(phone)) {
+      msg.textContent = 'فضلاً أدخل الاسم ورقم جوال صحيح يبدأ بـ 05.';
+      msg.classList.add('err');
+      return;
+    }
+    msg.textContent = `شكراً ${name}! استلمنا طلبك وسنتواصل معك قريباً.`;
+    msg.classList.add('ok');
+    form.reset();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+}
