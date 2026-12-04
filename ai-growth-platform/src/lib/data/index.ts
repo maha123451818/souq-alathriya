@@ -180,8 +180,8 @@ export async function decideApproval(orgId: string, approvalId: string, decision
   const row = must(await supabase.from("approvals").select("ref_table, ref_id, status").eq("id", approvalId).eq("organization_id", orgId).maybeSingle()) as { ref_table: string; ref_id: string; status: ApprovalStatus } | null;
   if (!row) throw new Error("not_found");
   if (row.status !== "pending" && row.status !== "changes_requested") throw new Error("already_decided");
+  // The guard_approval_decision trigger re-checks ownership, logs the decision and updates the linked ad.
   must(await supabase.from("approvals").update({ status: decision, comment: comment ?? null }).eq("id", approvalId).select("id"));
-  if (row.ref_table === "ads") must(await supabase.from("ads").update({ approval_status: decision }).eq("id", row.ref_id).select("id"));
 }
 
 export async function listCampaigns(orgId: string): Promise<Campaign[]> {

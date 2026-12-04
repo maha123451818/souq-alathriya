@@ -2,6 +2,13 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
+/** Serializable formatting options (server components can't pass functions to client ones). */
+export type ChartUnit = "number" | "percent" | "money";
+function formatter(unit: ChartUnit = "number", locale = "ar") {
+  const nf = new Intl.NumberFormat(locale === "ar" ? "ar-SA" : "en-US", unit === "money" ? { style: "currency", currency: "SAR", maximumFractionDigits: 0 } : { maximumFractionDigits: 1 });
+  return (v: number) => (unit === "percent" ? `${nf.format(v)}%` : nf.format(v));
+}
+
 function useInView<T extends Element>() {
   const ref = useRef<T>(null);
   const [inView, setInView] = useState(false);
@@ -37,15 +44,18 @@ export function AreaChart({
   series,
   height = 220,
   label,
-  formatY = (v) => String(v),
+  unit,
+  locale,
   xLabels,
 }: {
   series: { name: string; values: number[]; color: string }[];
   height?: number;
   label: string;
-  formatY?: (v: number) => string;
+  unit?: ChartUnit;
+  locale?: string;
   xLabels?: string[];
 }) {
+  const formatY = formatter(unit, locale);
   const { ref, inView } = useInView<HTMLDivElement>();
   const width = useWidth(ref);
   const gid = useId().replace(/:/g, "");
@@ -115,7 +125,8 @@ export function AreaChart({
 }
 
 /** Horizontal bars as HTML rows (labels never collide). */
-export function BarList({ items, format = (v) => String(v) }: { items: { label: string; value: number; sub?: string }[]; format?: (v: number) => string }) {
+export function BarList({ items, unit, locale }: { items: { label: string; value: number; sub?: string }[]; unit?: ChartUnit; locale?: string }) {
+  const format = formatter(unit, locale);
   const { ref, inView } = useInView<HTMLUListElement>();
   const max = Math.max(1, ...items.map((i) => i.value));
   return (
@@ -142,7 +153,8 @@ export function BarList({ items, format = (v) => String(v) }: { items: { label: 
 }
 
 /** Funnel: each step's width is its share of the first step. */
-export function Funnel({ steps, format = (v) => String(v) }: { steps: { label: string; value: number }[]; format?: (v: number) => string }) {
+export function Funnel({ steps, unit, locale }: { steps: { label: string; value: number }[]; unit?: ChartUnit; locale?: string }) {
+  const format = formatter(unit, locale);
   const { ref, inView } = useInView<HTMLOListElement>();
   const first = Math.max(1, steps[0]?.value ?? 1);
   return (

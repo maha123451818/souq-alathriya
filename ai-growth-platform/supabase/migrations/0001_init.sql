@@ -379,30 +379,53 @@ end $$;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function handle_new_user();
 
--- Approvals: only an org owner (or admin) may decide; record who and when
+-- Approvals: only an org owner (or admin) may decide; clients may change nothing but status/comment;
+-- the decision is logged and mirrored onto the ad it refers to.
 create or replace function guard_approval_decision() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  if auth.uid() is not null and not is_staff() and (new.organization_id, new.kind, new.ref_table, new.ref_id, new.title, new.summary)
+       is distinct from (old.organization_id, old.kind, old.ref_table, old.ref_id, old.title, old.summary) then
+    raise exception 'only status and comment can be changed';
+  end if;
   if new.status is distinct from old.status then
     if not (is_org_owner(new.organization_id) or is_admin()) then
       raise exception 'not allowed to decide this approval';
+    end if;
+    if old.status not in ('pending', 'changes_requested') then
+      raise exception 'approval already decided';
     end if;
     new.decided_by := auth.uid();
     new.decided_at := now();
     insert into activity_log (organization_id, actor_id, action, entity, entity_id, detail)
       values (new.organization_id, auth.uid(), 'approval.' || new.status, new.ref_table, new.ref_id::text,
               jsonb_build_object('comment', new.comment));
+    if new.ref_table = 'ads' then
+      update ads set approval_status = new.status where id = new.ref_id and organization_id = new.organization_id;
+    end if;
   end if;
   return new;
 end $$;
 create trigger approvals_decision before update on approvals
   for each row execute function guard_approval_decision();
 
+-- Tasks: clients may only tick their own tasks (status), nothing else
+create or replace function guard_task_client_update() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is not null and not is_staff() and (to_jsonb(new) - 'status' - 'updated_at') is distinct from (to_jsonb(old) - 'status' - 'updated_at') then
+    raise exception 'clients can only change task status';
+  end if;
+  return new;
+end $$;
+create trigger tasks_client_update before update on tasks
+  for each row execute function guard_task_client_update();
+
 -- Campaigns cannot go live without an approved campaign_launch approval
 create or replace function guard_campaign_launch() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
-  if new.status in ('scheduled', 'live') and old.status not in ('scheduled', 'live') then
+  if new.status in ('scheduled', 'live') and (tg_op = 'INSERT' or old.status not in ('scheduled', 'live')) then
     if not exists (select 1 from approvals where ref_table = 'campaigns' and ref_id = new.id
                    and kind = 'campaign_launch' and status = 'approved') then
       raise exception 'campaign launch requires an approved approval';
@@ -410,7 +433,7 @@ begin
   end if;
   return new;
 end $$;
-create trigger campaigns_launch before update on campaigns
+create trigger campaigns_launch before insert or update on campaigns
   for each row execute function guard_campaign_launch();
 
 -- ---------- RLS ----------
@@ -481,8 +504,9 @@ create policy "products member write" on products for insert with check (is_org_
 create policy "products member update" on products for update using (is_org_member(organization_id));
 create policy "products member delete" on products for delete using (is_org_owner(organization_id));
 create policy "assets member write" on product_assets for insert with check (is_org_member(organization_id));
-create policy "tasks client update" on tasks for update using (is_org_member(organization_id) and owner = 'client');
-create policy "approvals owner decide" on approvals for update using (is_org_owner(organization_id));
+create policy "tasks client update" on tasks for update using (is_org_member(organization_id) and owner = 'client') with check (is_org_member(organization_id) and owner = 'client');
+create policy "approvals owner decide" on approvals for update using (is_org_owner(organization_id)) with check (is_org_owner(organization_id));
+create policy "activity member insert" on activity_log for insert with check (is_org_member(organization_id) and actor_id = auth.uid());
 
 -- Public intake: anyone may insert, only staff may read
 create policy "audit insert" on audit_requests for insert with check (true);

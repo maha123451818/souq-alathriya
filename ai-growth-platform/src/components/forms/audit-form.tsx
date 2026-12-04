@@ -26,7 +26,12 @@ export function AuditForm({ t, common }: { t: Dictionary["audit"]; common: Dicti
   const msg = (code?: string) => (code ? ((common as Record<string, string>)[code] ?? common.required) : undefined);
   const set = (k: string, v: Values[string]) => {
     setValues((s) => ({ ...s, [k]: v }));
-    if (errors[k]) setErrors(({ [k]: _, ...rest }) => rest);
+    if (errors[k])
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[k];
+        return next;
+      });
   };
 
   function validate(fields: (keyof AuditRequestInput)[]) {

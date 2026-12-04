@@ -224,3 +224,13 @@ export function Progress({ value, label }: { value: number; label?: string }) {
     </div>
   );
 }
+
+/** Neutral inline notice used above content (e.g. "integration not connected"). */
+export function FormMessageInline({ children }: { children: ReactNode }) {
+  return (
+    <p role="note" className="mb-6 flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+      <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-amber-500" />
+      {children}
+    </p>
+  );
+}

@@ -3,7 +3,9 @@
 import { auditRequestSchema, contactSchema, fieldErrors } from "@/lib/validation/schemas";
 import { createAuditRequest, createContactMessage } from "@/lib/data";
 
-export type FormResult = { ok: true; id?: string } | { ok: false; errors: Record<string, string> } | undefined;
+export type FormResult = { ok: true; id?: string } | { ok: false; errors: Record<string, string>; values?: Record<string, string> } | undefined;
+
+const echo = (fd: FormData) => Object.fromEntries([...fd.entries()].filter(([, v]) => typeof v === "string")) as Record<string, string>;
 
 /** Store-audit intake. Validates on the server again; nothing is sent to the client but an id. */
 export async function submitAuditRequest(raw: unknown): Promise<FormResult> {
@@ -36,12 +38,12 @@ export async function submitAuditRequest(raw: unknown): Promise<FormResult> {
 
 export async function submitContact(_: FormResult, formData: FormData): Promise<FormResult> {
   const parsed = contactSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return { ok: false, errors: fieldErrors(parsed.error) };
+  if (!parsed.success) return { ok: false, errors: fieldErrors(parsed.error), values: echo(formData) };
   try {
     await createContactMessage({ ...parsed.data, phone: parsed.data.phone || undefined });
     return { ok: true };
   } catch (e) {
     console.error("contact failed", e);
-    return { ok: false, errors: { _: "submit" } };
+    return { ok: false, errors: { _: "submit" }, values: echo(formData) };
   }
 }

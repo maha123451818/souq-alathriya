@@ -148,6 +148,7 @@ export default async function HomePage() {
             </div>
             <p className="mb-3 text-sm font-medium text-ink-soft">{h.kpis.chartTitle}</p>
             <AreaChart
+              locale={locale}
               label={h.kpis.chartTitle}
               series={[
                 { name: h.kpis.items[0].label, values: sample, color: "#d1166f" },
