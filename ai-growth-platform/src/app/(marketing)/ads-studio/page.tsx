@@ -4,7 +4,8 @@ import { Card, SectionHeading } from "@/components/ui";
 import { Icon, type IconName } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
 import { Band, CtaBand, PageHero } from "@/components/marketing/blocks";
-import { ThreeUIVisual } from "@/components/visuals/threeui";
+import { CardStack } from "@/components/skiper/card-stack";
+import { Poster } from "@/components/marketing/poster";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
@@ -14,10 +15,10 @@ export async function generateMetadata(): Promise<Metadata> {
 const formatIcons: IconName[] = ["studio", "megaphone", "users", "sparkle"];
 // Each mock ad gets its own colour story; the "product" is drawn with CSS, no stock photos.
 const looks = [
-  { bg: "from-[#ecebf7] to-[#c8c5e6]", bottle: "from-[#2e2a78] to-[#8b85d6]" },
-  { bg: "from-[#17153a] to-[#2e2a78]", bottle: "from-[#e3a23b] to-[#f5e3c2]" },
-  { bg: "from-[#f5f4f9] to-[#e7efe9]", bottle: "from-[#a86d10] to-[#e3a23b]" },
-  { bg: "from-[#ffffff] to-[#ecebf7]", bottle: "from-[#211e5c] to-[#2e2a78]" },
+  { bg: "from-[#e0f2fe] to-[#bae6fd]", bottle: "from-[#0369a1] to-[#7dd3fc]" },
+  { bg: "from-[#0f172a] to-[#0369a1]", bottle: "from-[#7dd3fc] to-[#f5e3c2]" },
+  { bg: "from-[#f8fafc] to-[#e7efe9]", bottle: "from-[#0369a1] to-[#7dd3fc]" },
+  { bg: "from-[#ffffff] to-[#e0f2fe]", bottle: "from-[#0f172a] to-[#0369a1]" },
 ];
 
 function Product({ i }: { i: number }) {
@@ -110,7 +111,10 @@ export default async function StudioPage() {
               ))}
             </ol>
           </div>
-          <ThreeUIVisual kind="liquid" className="aspect-square w-full rounded-[2.5rem] shadow-(--shadow-soft)" />
+          <div className="flex flex-col items-center">
+            <CardStack labels={t.home.posters.controls} label={t.home.posters.label} slides={t.home.posters.items.map((p, i) => <Poster key={p.title} item={p} i={i} brand={t.common.brand} />)} />
+            <p className="mt-8 text-sm text-muted">{t.home.posters.hint}</p>
+          </div>
         </div>
       </Band>
       <CtaBand title={t.home.cta.title} body={t.home.cta.body} button={t.home.cta.button} />

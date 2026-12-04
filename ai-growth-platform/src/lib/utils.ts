@@ -21,7 +21,7 @@ export function formatMoney(value: number, locale: string) {
 
 export function formatDate(value: string | Date, locale: string, withTime = false) {
   const date = typeof value === "string" ? new Date(value) : value;
-  return new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-ca-gregory" : "en-GB", {
+  return new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", {
     day: "numeric",
     month: "short",
     year: "numeric",

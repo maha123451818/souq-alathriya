@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Arabic, Noto_Kufi_Arabic } from "next/font/google";
+import { Noto_Naskh_Arabic, Noto_Sans_Arabic } from "next/font/google";
 import { getDictionary } from "@/i18n/server";
 import { dirOf } from "@/i18n/config";
 import "./globals.css";
 
-// Display: Kufi geometry echoes Gulf shop signage. Text: Plex for long Arabic reading.
-const kufi = Noto_Kufi_Arabic({ subsets: ["arabic", "latin"], weight: ["600", "700", "800"], variable: "--font-kufi", display: "swap" });
-const plex = IBM_Plex_Sans_Arabic({ subsets: ["arabic", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex", display: "swap" });
+// ui-ux-pro-max "Arabic Elegant" pairing: Naskh for headings, Noto Sans Arabic for reading.
+const heading = Noto_Naskh_Arabic({ subsets: ["arabic", "latin"], weight: ["500", "600", "700"], variable: "--font-heading", display: "swap" });
+const body = Noto_Sans_Arabic({ subsets: ["arabic", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-body", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#17153A",
+  themeColor: "#f8fafc",
   width: "device-width",
   initialScale: 1,
 };
@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { locale, t } = await getDictionary();
   return (
-    <html lang={locale} dir={dirOf(locale)} className={`${kufi.variable} ${plex.variable}`}>
+    <html lang={locale} dir={dirOf(locale)} className={`${heading.variable} ${body.variable}`}>
       <body>
         <a
           href="#main"

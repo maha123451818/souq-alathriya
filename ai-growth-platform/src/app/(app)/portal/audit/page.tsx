@@ -20,9 +20,9 @@ export default async function AuditReportPage() {
           <Card className="grid place-items-center p-8 text-center">
             <div className="relative grid size-40 place-items-center">
               <svg viewBox="0 0 120 120" className="absolute inset-0 -rotate-90" aria-hidden>
-                <circle cx="60" cy="60" r="52" fill="none" stroke="#ecebf7" strokeWidth="12" />
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#e0f2fe" strokeWidth="12" />
                 <circle cx="60" cy="60" r="52" fill="none" stroke="url(#g)" strokeWidth="12" strokeLinecap="round" pathLength={100} strokeDasharray={`${report.score} 100`} />
-                <defs><linearGradient id="g"><stop offset="0" stopColor="#211e5c" /><stop offset="1" stopColor="#8b85d6" /></linearGradient></defs>
+                <defs><linearGradient id="g"><stop offset="0" stopColor="#0f172a" /><stop offset="1" stopColor="#7dd3fc" /></linearGradient></defs>
               </svg>
               <span className="text-5xl font-bold text-ink">{report.score}</span>
             </div>

@@ -2,13 +2,14 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "secondary" | "ghost" | "danger" | "gold";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-saffron text-night hover:bg-[#eeb456]",
-  secondary: "bg-white text-ink border border-line hover:border-fuchsia-brand hover:text-fuchsia-brand",
+  primary: "bg-fuchsia-brand text-white hover:bg-fuchsia-deep",
+  secondary: "bg-transparent text-night border-2 border-night hover:bg-night hover:text-white",
   ghost: "text-ink-soft hover:bg-petal hover:text-fuchsia-deep",
+  gold: "bg-saffron text-night hover:bg-[#e0f2fe]",
   danger: "bg-white text-err border border-red-200 hover:bg-red-50",
 };
 const sizes: Record<Size, string> = {
@@ -19,7 +20,7 @@ const sizes: Record<Size, string> = {
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", extra?: string) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98]",
+    "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition duration-200 hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 motion-reduce:hover:translate-y-0",
     variants[variant],
     sizes[size],
     extra,

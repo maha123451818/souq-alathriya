@@ -55,6 +55,12 @@ export async function SiteFooter() {
       </div>
       <div className="mx-auto max-w-7xl border-t border-white/10 px-5 py-5 text-sm text-white/45 sm:px-8">
         © {new Date().getFullYear()} {t.common.brand}. {t.footer.rights}
+        <span className="ms-3">
+          {t.footer.credit}{" "}
+          <a href="https://skiper-ui.com" className="underline underline-offset-4 hover:text-saffron" rel="noopener">
+            Skiper UI
+          </a>
+        </span>
       </div>
     </footer>
   );

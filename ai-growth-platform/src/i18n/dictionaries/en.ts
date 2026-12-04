@@ -67,6 +67,7 @@ export const en: Dictionary = {
     close: "Close",
   },
   footer: {
+    credit: "Some motion built with",
     about: "An AI-powered sales growth agency for stores and brands that sell on Instagram, TikTok and WhatsApp.",
     company: "Agency",
     product: "Platform",
@@ -82,6 +83,23 @@ export const en: Dictionary = {
     ctaPrimary: "Get a free store audit",
     ctaSecondary: "See the program",
     channels: "We work where your customers buy",
+    posters: {
+      controls: { prev: "Previous card", next: "Next card", pause: "Pause rotation", play: "Play rotation" },
+      pricingTitle: "Clear prices from day one",
+      pricingMore: "Plan details",
+      perMonth: "SAR per month",
+      label: "Example ads from the Tatweer studio",
+      hint: "Examples only, not ads for real clients",
+      program: "30-day program",
+      outputs: "Deliverables",
+      items: [
+        { channel: "Instagram", title: "Royal Oud", line: "A scent that stays with you all day", price: "SAR 349", cta: "Order now" },
+        { channel: "TikTok", title: "Linen Abaya", line: "Light, black, for every day", price: "SAR 410", cta: "Link in bio" },
+        { channel: "Snapchat", title: "Specialty Coffee", line: "Order before 2pm, delivered today", price: "SAR 185", cta: "Shop the offer" },
+        { channel: "WhatsApp", title: "Your cart is waiting", line: "The gift set is still saved for you, with free shipping today", price: "SAR 520", cta: "Complete order" },
+        { channel: "Meta Ads", title: "15% off", line: "On your first order from our followers", price: "For 48 hours", cta: "Use the code" },
+      ],
+    },
     feed: {
       title: "Orders coming in",
       note: "An example of how orders appear in your dashboard, not client data.",

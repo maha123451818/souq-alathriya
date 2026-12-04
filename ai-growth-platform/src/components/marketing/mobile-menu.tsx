@@ -40,7 +40,7 @@ export function MobileMenu({
         aria-controls="mobile-nav"
         aria-label={open ? labels.close : labels.open}
         onClick={() => setOpen((v) => !v)}
-        className="grid size-11 place-items-center rounded-lg text-white hover:bg-white/10"
+        className="grid size-11 place-items-center rounded-lg text-ink hover:bg-black/5"
       >
         <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
           {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h10" />}

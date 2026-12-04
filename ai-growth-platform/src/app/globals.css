@@ -1,41 +1,39 @@
 @import "tailwindcss";
 
 /*
-  تطوير design tokens. See docs/DESIGN.md for the plan.
-  Night frames the page (header, hero, dark bands, footer); content sits on Paper;
-  Saffron is the single bold accent; Indigo for links and active states;
-  Approval (fuchsia) is reserved for "waiting for your approval".
-  Legacy token names (fuchsia-brand, petal, mist...) are remapped so every screen follows.
+  تطوير design tokens, generated with the ui-ux-pro-max skill (design-system/tatweer/MASTER.md):
+  navy primary (night), professional blue for actions (fuchsia-brand, legacy name), slate text,
+  light sky tint for highlights on navy (saffron, legacy name). Amber marks "waiting for approval".
 */
 
 @theme {
-  --color-night: #17153a;
-  --color-night-soft: #221f4f;
-  --color-paper: #f5f4f9;
-  --color-saffron: #e3a23b;
-  --color-saffron-deep: #a86d10;
-  --color-saffron-soft: #fbf0dc;
-  --color-approval: #c2185b;
+  --color-night: #0f172a;
+  --color-night-soft: #1e293b;
+  --color-paper: #f8fafc;
+  --color-saffron: #7dd3fc;
+  --color-saffron-deep: #0369a1;
+  --color-saffron-soft: #e0f2fe;
+  --color-approval: #b45309;
 
-  --color-fuchsia-brand: #2e2a78;
-  --color-fuchsia-deep: #211e5c;
-  --color-blush: #c8c5e6;
-  --color-petal: #ecebf7;
-  --color-mist: #f5f4f9;
-  --color-ink: #1c1b29;
-  --color-ink-soft: #45435a;
-  --color-muted: #6b6982;
-  --color-line: #e1dfea;
-  --color-leaf: #e3a23b;
+  --color-fuchsia-brand: #0369a1;
+  --color-fuchsia-deep: #075985;
+  --color-blush: #bae6fd;
+  --color-petal: #e0f2fe;
+  --color-mist: #f1f5f9;
+  --color-ink: #020617;
+  --color-ink-soft: #334155;
+  --color-muted: #475569;
+  --color-line: #e2e8f0;
+  --color-leaf: #0369a1;
   --color-ok: #15803d;
   --color-warn: #b45309;
   --color-err: #b91c1c;
 
-  --font-sans: var(--font-plex), "Segoe UI", Tahoma, sans-serif;
-  --font-display: var(--font-kufi), var(--font-plex), sans-serif;
+  --font-sans: var(--font-body), "Segoe UI", Tahoma, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), sans-serif;
   --radius-card: 1rem;
-  --shadow-soft: 0 24px 60px -32px rgb(23 21 58 / 0.45);
-  --shadow-card: 0 1px 2px rgb(23 21 58 / 0.05);
+  --shadow-soft: 0 20px 25px rgb(0 0 0 / 0.15);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.05);
 }
 
 :root {
@@ -69,9 +67,23 @@ h1, h2, h3 {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-saffron);
-  outline-offset: 3px;
+  outline: 3px solid var(--color-fuchsia-brand);
+  outline-offset: 2px;
   border-radius: 8px;
+}
+
+/* ui-ux-pro-max checklist: visible focus on dark surfaces, pointer on every clickable element. */
+.bg-night :focus-visible {
+  outline-color: #ffffff;
+}
+
+a,
+button,
+summary,
+[role="button"],
+label[for],
+select {
+  cursor: pointer;
 }
 
 .glass {

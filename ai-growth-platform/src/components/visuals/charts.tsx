@@ -82,7 +82,7 @@ export function AreaChart({
           </defs>
           {ticks.map((v) => (
             <g key={v}>
-              <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke="#efe4ea" strokeDasharray="3 5" />
+              <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke="#e6e6e2" strokeDasharray="3 5" />
               {W > 420 && (
                 <text x={W - pad.r} y={y(v) - 4} textAnchor="end" className="fill-muted text-[11px]">
                   {formatY(Math.round(v))}
@@ -180,7 +180,7 @@ export function Funnel({ steps, unit, locale }: { steps: { label: string; value:
 }
 
 /** Small sparkline for stat cards. */
-export function Sparkline({ values, color = "#2e2a78" }: { values: number[]; color?: string }) {
+export function Sparkline({ values, color = "#0369a1" }: { values: number[]; color?: string }) {
   const max = Math.max(1, ...values), min = Math.min(...values);
   const pts = values.map((v, i) => `${(i / Math.max(1, values.length - 1)) * 100},${30 - ((v - min) / Math.max(1, max - min)) * 26 - 2}`).join(" ");
   return (

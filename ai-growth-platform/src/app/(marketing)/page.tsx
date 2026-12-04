@@ -1,12 +1,32 @@
-import Link from "next/link";
 import { getDictionary } from "@/i18n/server";
-import { ButtonLink, SectionHeading } from "@/components/ui";
+import { ButtonLink } from "@/components/ui";
 import { CtaBand } from "@/components/marketing/blocks";
-import { ThreeUIVisual } from "@/components/visuals/threeui";
+import { Poster } from "@/components/marketing/poster";
+import { CardStack } from "@/components/skiper/card-stack";
+import { StickyCards } from "@/components/skiper/sticky-cards";
+import { HoverExpand } from "@/components/skiper/hover-expand";
 import { AreaChart } from "@/components/visuals/charts";
 
 const channels = ["Instagram", "TikTok", "WhatsApp", "Snapchat", "Meta Ads", "Google Ads"];
-const channelColor: Record<string, string> = { Instagram: "#e1306c", WhatsApp: "#25d366", TikTok: "#69c9d0", Snapchat: "#fffc00" };
+
+// Colour stories for the program cards and the service panels.
+const phaseLooks = [
+  { bg: "#0369a1", fg: "#ffffff", sub: "#7dd3fc" },
+  { bg: "#0f172a", fg: "#ffffff", sub: "#7dd3fc" },
+  { bg: "#7dd3fc", fg: "#0f172a", sub: "#0369a1" },
+  { bg: "#334155", fg: "#ffffff", sub: "#bae6fd" },
+  { bg: "#ffffff", fg: "#0f172a", sub: "#0369a1" },
+];
+const serviceLooks = [
+  ["#0369a1", "#ffffff"],
+  ["#7dd3fc", "#0f172a"],
+  ["#0f172a", "#ffffff"],
+  ["#334155", "#ffffff"],
+  ["#f1f5f9", "#0f172a"],
+  ["#0f172a", "#7dd3fc"],
+  ["#ffffff", "#0f172a"],
+  ["#e0f2fe", "#0f172a"],
+];
 
 // Illustrative series for the dashboard example (not client data; labelled on the page).
 const sample = Array.from({ length: 30 }, (_, i) => Math.round(120 + i * 6 + Math.sin(i / 2.2) * 22));
@@ -19,166 +39,127 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero: followers stream in and become orders. The feed arriving is the page's one motion moment. */}
-      <section className="relative isolate overflow-hidden bg-night text-white">
-        <ThreeUIVisual kind="stream" className="!absolute inset-0 -z-10" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-l from-night via-night/80 to-night/30" />
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pb-28 lg:pt-24">
+      {/* Hero: the headline and a stack of real-looking ads you can swipe. */}
+      <section className="overflow-hidden bg-paper">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-12 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:pb-28 lg:pt-20">
           <div>
-            <p className="text-[15px] font-medium text-saffron">{h.eyebrow}</p>
-            <h1 className="mt-5 text-[2.7rem] font-extrabold leading-[1.2] sm:text-[4.25rem] sm:leading-[1.15]">
+            <h1 className="text-[2.9rem] font-extrabold leading-[1.15] text-ink sm:text-[5rem] sm:leading-[1.1]">
               {h.title} {h.titleAccent}
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-[1.85] text-white/72 sm:text-xl">{h.subtitle}</p>
+            <p className="mt-8 max-w-xl text-lg leading-[1.9] text-ink-soft sm:text-xl">{h.subtitle}</p>
             <div className="mt-10 flex flex-wrap gap-3">
               <ButtonLink href="/audit" size="lg">
                 {h.ctaPrimary}
               </ButtonLink>
-              <ButtonLink href="/program" size="lg" variant="ghost" className="border border-white/20 text-white hover:bg-white/10 hover:text-white">
+              <ButtonLink href="/program" size="lg" variant="secondary">
                 {h.ctaSecondary}
               </ButtonLink>
             </div>
-            <p className="mt-12 text-sm text-white/50">{h.channels}</p>
-            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-medium text-white/80" dir="ltr">
+            <ul className="mt-14 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-[15px] font-medium text-muted" dir="ltr" aria-label={h.channels}>
               {channels.map((c) => (
                 <li key={c}>{c}</li>
               ))}
             </ul>
           </div>
-
-          <div className="rounded-3xl border border-white/10 bg-night-soft/70 p-5 shadow-(--shadow-soft) backdrop-blur-md sm:p-6">
-            <div className="flex items-center justify-between">
-              <p className="font-semibold">{h.feed.title}</p>
-              <span className="flex items-center gap-2 text-sm text-white/60">
-                <span className="size-2 rounded-full bg-[#25d366]" aria-hidden />
-                {h.heroCard.day} 14/30
-              </span>
-            </div>
-            <ol className="mt-5 grid gap-3" aria-label={h.feed.title}>
-              {h.feed.items.map((o, i) => (
-                <li
-                  key={o.product}
-                  className="order-in flex items-center gap-4 rounded-2xl bg-white px-4 py-3.5 text-ink"
-                  style={{ animationDelay: `${400 + i * 550}ms` }}
-                >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-night text-[11px] font-bold" style={{ color: channelColor[o.channel] }} dir="ltr">
-                    {o.channel.slice(0, 2)}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold">{o.product}</p>
-                    <p className="text-sm text-muted">
-                      {o.city}، {o.channel}
-                    </p>
-                  </div>
-                  <p className="shrink-0 font-[family-name:var(--font-display)] text-lg font-bold tabular-nums">
-                    {nf.format(o.amount)} <span className="text-xs font-medium text-muted">{h.feed.currency}</span>
-                  </p>
-                </li>
+          <div className="flex flex-col items-center">
+            <CardStack labels={h.posters.controls} label={h.posters.label}
+              slides={h.posters.items.map((p, i) => (
+                <Poster key={p.title} item={p} i={i} brand={t.common.brand} />
               ))}
-              <li className="order-in flex items-center justify-between gap-3 rounded-2xl border border-approval/40 bg-approval/15 px-4 py-3" style={{ animationDelay: `${400 + h.feed.items.length * 550}ms` }}>
-                <span className="font-medium">{h.feed.approval}</span>
-                <Link href="/login" className="text-sm font-semibold text-white underline decoration-white/40 underline-offset-4">
-                  {t.nav.login}
-                </Link>
-              </li>
-            </ol>
-            <p className="mt-4 text-xs text-white/45">{h.feed.note}</p>
+            />
+            <p className="mt-8 text-sm text-muted">{h.posters.hint}</p>
           </div>
         </div>
       </section>
 
-      {/* Program: a real sequence, so it gets a ruler and numbers. */}
+      {/* Proof (ui-ux-pro-max "Trust & Authority"): no client logos yet, so the proof is what we commit to. */}
+      <section className="bg-night px-5 py-20 text-white sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="max-w-2xl text-3xl font-extrabold sm:text-[2.8rem]">{h.rules.title}</h2>
+          <ul className="mt-12 grid gap-10 md:grid-cols-3">
+            {h.rules.items.map((r) => (
+              <li key={r.title} className="border-t-2 border-saffron pt-6">
+                <h3 className="text-2xl font-bold">{r.title}</h3>
+                <p className="mt-3 text-white/70">{r.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Program: five phases that stack as you scroll. A real sequence, so it is numbered. */}
+      <section className="bg-white px-5 pt-20 sm:px-8 sm:pt-28">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="max-w-3xl text-[2.2rem] font-extrabold leading-tight text-ink sm:text-[3.4rem]">{t.program.title}</h2>
+          <p className="mt-5 max-w-2xl text-lg text-ink-soft">{t.program.subtitle}</p>
+          <div className="mt-6 pb-16">
+            <StickyCards
+              cards={t.program.phases.map((p, i) => {
+                const l = phaseLooks[i];
+                return (
+                  <article
+                    key={p.name}
+                    className="grid min-h-[22rem] gap-8 rounded-[2rem] border border-black/5 p-8 shadow-[0_30px_60px_-40px_rgb(0_0_0/0.5)] sm:grid-cols-[1fr_1fr] sm:p-12"
+                    style={{ background: l.bg, color: l.fg }}
+                  >
+                    <div className="flex flex-col justify-between gap-8">
+                      <p className="font-[family-name:var(--font-display)] text-7xl font-extrabold sm:text-8xl" style={{ color: l.sub }}>
+                        {nf.format(i + 1)}
+                      </p>
+                      <div>
+                        <p className="text-sm opacity-70">
+                          {t.program.days} {p.days}
+                        </p>
+                        <h3 className="mt-1 text-3xl font-extrabold sm:text-4xl">{p.name}</h3>
+                        <p className="mt-3 text-lg opacity-85">{p.goal}</p>
+                      </div>
+                    </div>
+                    <div className="self-end">
+                      <p className="mb-3 text-sm font-semibold opacity-70">{h.posters.outputs}</p>
+                      <ul className="grid gap-2">
+                        {p.outputs.map((o) => (
+                          <li key={o} className="border-b py-2 text-lg" style={{ borderColor: l.fg + "26" }}>
+                            {o}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                );
+              })}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Services: eight panels, the one you point at opens. */}
       <section className="bg-paper px-5 py-20 sm:px-8 sm:py-28">
         <div className="mx-auto max-w-7xl">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading title={t.program.title} subtitle={t.program.subtitle} />
-            <ButtonLink href="/program" variant="secondary" className="mb-12">
-              {h.ctaSecondary}
-            </ButtonLink>
-          </div>
-          <div aria-hidden className="mb-3 hidden grid-cols-30 items-end gap-[3px] md:grid">
-            {Array.from({ length: 30 }, (_, i) => (
-              <span key={i} className={`rounded-sm ${(i + 1) % 5 === 0 ? "h-4 bg-night" : "h-2 bg-blush"}`} />
-            ))}
-          </div>
-          <ol className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-5">
-            {t.program.phases.map((p, i) => (
-              <li key={p.name} className="bg-white p-6">
-                <p className="flex items-baseline gap-3">
-                  <span className="font-[family-name:var(--font-display)] text-3xl font-extrabold text-saffron">{nf.format(i + 1)}</span>
-                  <span className="text-sm text-muted">
-                    {t.program.days} {p.days}
-                  </span>
-                </p>
-                <h3 className="mt-4 text-lg font-bold text-ink">{p.name}</h3>
-                <p className="mt-2 text-[15px] text-muted">{p.goal}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Services as a plain list: eight things we do, no decoration. */}
-      <section className="bg-white px-5 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_2fr]">
-          <div>
-            <SectionHeading title={h.services.title} />
-            <ButtonLink href="/services" variant="secondary" className="-mt-4">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <h2 className="max-w-2xl text-[2.2rem] font-extrabold leading-tight text-ink sm:text-[3.4rem]">{h.services.title}</h2>
+            <ButtonLink href="/services" variant="secondary">
               {h.services.more}
             </ButtonLink>
           </div>
-          <ul className="grid border-t border-line sm:grid-cols-2 sm:gap-x-10">
-            {t.services.items.map((s) => (
-              <li key={s.id} className="border-b border-line">
-                <Link href={`/services#${s.id}`} className="group block py-6">
-                  <h3 className="text-xl font-bold text-ink group-hover:text-fuchsia-brand">{s.title}</h3>
-                  <p className="mt-2 text-[15px] text-muted">{s.body}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Commitments: the engine rules, said plainly. */}
-      <section className="bg-night px-5 py-20 text-white sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="max-w-2xl text-3xl font-bold sm:text-[2.5rem]">{h.rules.title}</h2>
-          <ul className="mt-12 grid gap-10 md:grid-cols-3">
-            {h.rules.items.map((r) => (
-              <li key={r.title} className="border-s-2 border-saffron ps-6">
-                <h3 className="text-xl font-bold">{r.title}</h3>
-                <p className="mt-3 text-white/65">{r.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* The loop: four stages that feed each other. */}
-      <section id="how" className="bg-paper px-5 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
-          <div>
-            <SectionHeading title={h.mechanism.title} subtitle={h.mechanism.subtitle} />
-            <ol className="grid gap-6">
-              {h.mechanism.steps.map((s) => (
-                <li key={s.title} className="grid grid-cols-[6rem_1fr] items-baseline gap-4 border-b border-line pb-6 last:border-0">
-                  <h3 className="text-2xl font-extrabold text-fuchsia-brand">{s.title}</h3>
-                  <p className="text-ink-soft">{s.body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <ThreeUIVisual kind="orbital" label={h.mechanism.title} props={{ hue: 0, scale: 1.1 }} className="aspect-[4/3.6] w-full rounded-3xl" />
+          <HoverExpand
+            items={t.services.items.map((s, i) => ({
+              id: s.id,
+              title: s.title,
+              body: s.body,
+              href: `/services#${s.id}`,
+              bg: serviceLooks[i % serviceLooks.length][0],
+              fg: serviceLooks[i % serviceLooks.length][1],
+            }))}
+          />
         </div>
       </section>
 
       {/* What you will see in your dashboard. */}
-      <section className="bg-paper px-5 pb-20 sm:px-8 sm:pb-28">
-        <div className="mx-auto max-w-7xl rounded-3xl border border-line bg-white p-6 sm:p-10">
+      <section className="bg-paper px-5 py-20 sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-7xl rounded-[2rem] bg-white p-6 sm:p-12">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
             <div>
-              <h2 className="text-3xl font-bold text-ink">{h.kpis.title}</h2>
+              <h2 className="text-3xl font-extrabold text-ink sm:text-4xl">{h.kpis.title}</h2>
               <p className="mt-4 text-muted">{h.kpis.subtitle}</p>
               <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5">
                 {h.kpis.items.map((k) => (
@@ -196,8 +177,8 @@ export default async function HomePage() {
                 label={h.kpis.chartTitle}
                 height={260}
                 series={[
-                  { name: h.kpis.items[0].label, values: sample, color: "#2e2a78" },
-                  { name: h.kpis.items[1].label, values: sample2, color: "#e3a23b" },
+                  { name: h.kpis.items[0].label, values: sample, color: "#0369a1" },
+                  { name: h.kpis.items[1].label, values: sample2, color: "#7dd3fc" },
                 ]}
                 xLabels={[locale === "ar" ? "اليوم 1" : "Day 1", locale === "ar" ? "اليوم 30" : "Day 30"]}
               />
@@ -210,15 +191,43 @@ export default async function HomePage() {
       {/* Leads */}
       <section className="bg-white px-5 py-20 sm:px-8 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
-          <SectionHeading title={h.leads.title} subtitle={h.leads.body} />
-          <ul className="grid content-start gap-0 border-t border-line">
+          <div>
+            <h2 className="text-3xl font-extrabold text-ink sm:text-4xl">{h.leads.title}</h2>
+            <p className="mt-4 max-w-xl text-lg text-ink-soft">{h.leads.body}</p>
+          </div>
+          <ul className="grid content-start border-t border-line">
             {h.leads.points.map((p) => (
               <li key={p} className="flex items-center gap-4 border-b border-line py-5 text-lg text-ink">
-                <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-saffron" />
+                <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-fuchsia-brand" />
                 {p}
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Transparent pricing (ui-ux-pro-max conversion pattern). */}
+      <section className="bg-paper px-5 pb-20 sm:px-8 sm:pb-28">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <h2 className="text-3xl font-bold text-ink sm:text-[2.6rem]">{h.posters.pricingTitle}</h2>
+            <ButtonLink href="/pricing" variant="secondary">
+              {h.posters.pricingMore}
+            </ButtonLink>
+          </div>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {t.pricing.plans.map((p) => (
+              <li key={p.id} className={`rounded-2xl border p-7 ${p.id === "growth" ? "border-night bg-night text-white" : "border-line bg-white text-ink"}`}>
+                <p className="text-lg font-semibold" dir="ltr">{p.name}</p>
+                <p className={`mt-1 text-sm ${p.id === "growth" ? "text-white/70" : "text-muted"}`}>{p.desc}</p>
+                <p className="mt-6 font-[family-name:var(--font-display)] text-4xl font-bold">
+                  {p.price ? nf.format(p.price) : t.pricing.custom}
+                  {p.price && <span className={`ms-2 text-sm font-normal ${p.id === "growth" ? "text-white/70" : "text-muted"}`}>{h.posters.perMonth}</span>}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-muted">{t.pricing.subtitle}</p>
         </div>
       </section>
 
