@@ -27,7 +27,7 @@ export default async function PortalHome() {
 
   return (
     <div className="grid gap-6">
-      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-fuchsia-deep via-fuchsia-brand to-[#ec6aa8] p-6 text-white sm:p-8">
+      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-fuchsia-deep via-fuchsia-brand to-[#8b85d6] p-6 text-white sm:p-8">
         <ThreeUIVisual kind="ribbon" className="pointer-events-none absolute inset-y-0 end-0 hidden w-1/2 opacity-60 mix-blend-screen md:block" />
         <div className="relative max-w-xl">
           <p className="text-white/80">{fill(o.welcome, { name: user.name })}</p>

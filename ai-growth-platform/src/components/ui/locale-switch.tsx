@@ -5,7 +5,7 @@ import { useTransition } from "react";
 import { setLocale } from "@/i18n/actions";
 import { cn } from "@/lib/utils";
 
-export function LocaleSwitch({ code, label, className }: { code: string; label: string; className?: string }) {
+export function LocaleSwitch({ code, label, className, light }: { code: string; label: string; className?: string; light?: boolean }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   return (
@@ -20,7 +20,8 @@ export function LocaleSwitch({ code, label, className }: { code: string; label: 
         })
       }
       className={cn(
-        "inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-ink-soft transition hover:bg-petal hover:text-fuchsia-deep disabled:opacity-60",
+        "inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition disabled:opacity-60",
+        light ? "text-white/70 hover:bg-white/5 hover:text-white" : "text-ink-soft hover:bg-petal hover:text-fuchsia-brand",
         className,
       )}
     >

@@ -14,10 +14,10 @@ export async function generateMetadata(): Promise<Metadata> {
 const formatIcons: IconName[] = ["studio", "megaphone", "users", "sparkle"];
 // Each mock ad gets its own colour story; the "product" is drawn with CSS, no stock photos.
 const looks = [
-  { bg: "from-[#fde7f1] to-[#f6b8d3]", bottle: "from-[#d1166f] to-[#f29cc4]" },
-  { bg: "from-[#1d1720] to-[#5a2440]", bottle: "from-[#f6b8d3] to-white" },
-  { bg: "from-[#fff6fa] to-[#e7efe9]", bottle: "from-[#6f9a7e] to-[#cfe3d6]" },
-  { bg: "from-[#ffffff] to-[#fde7f1]", bottle: "from-[#a50d56] to-[#d1166f]" },
+  { bg: "from-[#ecebf7] to-[#c8c5e6]", bottle: "from-[#2e2a78] to-[#8b85d6]" },
+  { bg: "from-[#17153a] to-[#2e2a78]", bottle: "from-[#e3a23b] to-[#f5e3c2]" },
+  { bg: "from-[#f5f4f9] to-[#e7efe9]", bottle: "from-[#a86d10] to-[#e3a23b]" },
+  { bg: "from-[#ffffff] to-[#ecebf7]", bottle: "from-[#211e5c] to-[#2e2a78]" },
 ];
 
 function Product({ i }: { i: number }) {
@@ -66,7 +66,7 @@ export default async function StudioPage() {
               <article className="overflow-hidden rounded-[1.75rem] border border-line bg-white shadow-(--shadow-card)">
                 <div className="flex items-center justify-between px-4 py-3 text-sm">
                   <span className="flex items-center gap-2 font-semibold text-ink">
-                    <span className="size-7 rounded-full bg-gradient-to-br from-fuchsia-brand to-blush" />
+                    <span className="size-7 rounded-full bg-night" />
                     {t.common.brand}
                   </span>
                   <span className="rounded-full bg-petal px-2.5 py-0.5 text-xs font-medium text-fuchsia-deep" dir="ltr">{ex.platform}</span>

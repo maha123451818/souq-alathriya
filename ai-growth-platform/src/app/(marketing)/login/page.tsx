@@ -7,7 +7,7 @@ import { LoginForm } from "@/components/forms/login-form";
 import { loginDemo } from "@/lib/auth/actions";
 import { getSession } from "@/lib/auth/session";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
-import { FlowerField } from "@/components/visuals/flower-field";
+import { ThreeUIVisual } from "@/components/visuals/threeui";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
@@ -24,21 +24,26 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const l = t.login;
 
   return (
-    <section className="relative isolate grid min-h-[calc(100svh-5rem)] place-items-center overflow-hidden bg-gradient-to-b from-mist to-white px-5 py-16">
-      <FlowerField density={0.7} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" />
+    <section className="grid min-h-[calc(100svh-4.5rem)] bg-paper lg:grid-cols-[1fr_1.1fr]">
+      <div className="relative isolate hidden overflow-hidden bg-night lg:block">
+        <ThreeUIVisual kind="stream" className="!absolute inset-0 -z-10" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/40 to-transparent" />
+        <p className="absolute inset-x-12 bottom-12 max-w-md font-[family-name:var(--font-display)] text-3xl font-bold leading-[1.4] text-white">{t.home.rules.items[1].body}</p>
+      </div>
+      <div className="grid place-items-center px-5 py-16">
       <div className="grid w-full max-w-md gap-5">
-        <Card className="glass p-8 sm:p-10">
+        <Card className="p-8 sm:p-10">
           <h1 className="text-3xl font-bold text-ink">{l.title}</h1>
           <p className="mt-2 text-ink-soft">{l.subtitle}</p>
           <div className="mt-8">
             <LoginForm t={l} next={next} enabled={live} />
           </div>
           <p className="mt-6 text-sm text-muted">
-            <Link href="/audit" className="font-medium text-fuchsia-deep underline-offset-4 hover:underline">{l.noAccount}</Link>
+            <Link href="/audit" className="font-medium text-fuchsia-brand underline-offset-4 hover:underline">{l.noAccount}</Link>
           </p>
         </Card>
         {!live && (
-          <Card className="glass p-6">
+          <Card className="p-6">
             <div className="flex items-center gap-2">
               <h2 className="font-semibold text-ink">{l.demoTitle}</h2>
               <DemoBadge />
@@ -50,6 +55,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             </form>
           </Card>
         )}
+      </div>
       </div>
     </section>
   );

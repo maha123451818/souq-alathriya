@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 /** Serializable formatting options (server components can't pass functions to client ones). */
 export type ChartUnit = "number" | "percent" | "money";
 function formatter(unit: ChartUnit = "number", locale = "ar") {
-  const nf = new Intl.NumberFormat(locale === "ar" ? "ar-SA" : "en-US", unit === "money" ? { style: "currency", currency: "SAR", maximumFractionDigits: 0 } : { maximumFractionDigits: 1 });
+  const nf = new Intl.NumberFormat(locale === "ar" ? "ar-SA-u-nu-latn" : "en-US", unit === "money" ? { style: "currency", currency: "SAR", maximumFractionDigits: 0 } : { maximumFractionDigits: 1 });
   return (v: number) => (unit === "percent" ? `${nf.format(v)}%` : nf.format(v));
 }
 
@@ -142,7 +142,7 @@ export function BarList({ items, unit, locale }: { items: { label: string; value
           </div>
           <div className="h-2.5 overflow-hidden rounded-full bg-petal">
             <div
-              className="h-full rounded-full bg-gradient-to-l from-fuchsia-brand to-[#f29cc4]"
+              className="h-full rounded-full bg-fuchsia-brand"
               style={{ width: inView ? `${(item.value / max) * 100}%` : "0%", transition: `width 1.1s cubic-bezier(.2,.7,.2,1) ${i * 90}ms` }}
             />
           </div>
@@ -165,7 +165,7 @@ export function Funnel({ steps, unit, locale }: { steps: { label: string; value:
           <li key={s.label} className="flex items-center gap-3">
             <div className="flex-1">
               <div
-                className="flex h-11 items-center justify-between rounded-xl bg-gradient-to-l from-fuchsia-brand to-[#f29cc4] px-3 text-sm font-medium text-white"
+                className="flex h-11 items-center justify-between rounded-xl bg-fuchsia-brand px-3 text-sm font-medium text-white"
                 style={{ width: inView ? `${pct}%` : "8%", minWidth: "7.5rem", transition: `width 1s ease ${i * 120}ms` }}
               >
                 <span className="truncate">{s.label}</span>
@@ -180,7 +180,7 @@ export function Funnel({ steps, unit, locale }: { steps: { label: string; value:
 }
 
 /** Small sparkline for stat cards. */
-export function Sparkline({ values, color = "#d1166f" }: { values: number[]; color?: string }) {
+export function Sparkline({ values, color = "#2e2a78" }: { values: number[]; color?: string }) {
   const max = Math.max(1, ...values), min = Math.min(...values);
   const pts = values.map((v, i) => `${(i / Math.max(1, values.length - 1)) * 100},${30 - ((v - min) / Math.max(1, max - min)) * 26 - 2}`).join(" ");
   return (

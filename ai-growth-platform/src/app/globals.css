@@ -1,31 +1,41 @@
 @import "tailwindcss";
 
 /*
-  VOICE: premium, calm, feminine-confident SaaS agency
-  IDEA: a growing garden: data blooms into sales; flowers and leaves drift in light
-  PICTURE: 3D petals and leaves (Three.js) + ThreeUI fields tinted fuchsia
-  COLOUR and TYPE: white ground, fuchsia #d1166f, soft pink #fde7f1, warm grays; Readex Pro
-  LAYOUT: generous white space, rounded glass cards, one idea per band
+  تطوير design tokens. See docs/DESIGN.md for the plan.
+  Night frames the page (header, hero, dark bands, footer); content sits on Paper;
+  Saffron is the single bold accent; Indigo for links and active states;
+  Approval (fuchsia) is reserved for "waiting for your approval".
+  Legacy token names (fuchsia-brand, petal, mist...) are remapped so every screen follows.
 */
 
 @theme {
-  --color-fuchsia-brand: #d1166f;
-  --color-fuchsia-deep: #a50d56;
-  --color-blush: #f6b8d3;
-  --color-petal: #fde7f1;
-  --color-mist: #fff6fa;
-  --color-ink: #1d1720;
-  --color-ink-soft: #4a4250;
-  --color-muted: #776e7d;
-  --color-line: #efe4ea;
-  --color-leaf: #6f9a7e;
+  --color-night: #17153a;
+  --color-night-soft: #221f4f;
+  --color-paper: #f5f4f9;
+  --color-saffron: #e3a23b;
+  --color-saffron-deep: #a86d10;
+  --color-saffron-soft: #fbf0dc;
+  --color-approval: #c2185b;
+
+  --color-fuchsia-brand: #2e2a78;
+  --color-fuchsia-deep: #211e5c;
+  --color-blush: #c8c5e6;
+  --color-petal: #ecebf7;
+  --color-mist: #f5f4f9;
+  --color-ink: #1c1b29;
+  --color-ink-soft: #45435a;
+  --color-muted: #6b6982;
+  --color-line: #e1dfea;
+  --color-leaf: #e3a23b;
   --color-ok: #15803d;
   --color-warn: #b45309;
   --color-err: #b91c1c;
-  --font-sans: var(--font-readex), "Segoe UI", Tahoma, sans-serif;
-  --radius-card: 1.5rem;
-  --shadow-soft: 0 20px 60px -30px rgb(209 22 111 / 0.35);
-  --shadow-card: 0 1px 2px rgb(29 23 32 / 0.04), 0 12px 32px -18px rgb(29 23 32 / 0.18);
+
+  --font-sans: var(--font-plex), "Segoe UI", Tahoma, sans-serif;
+  --font-display: var(--font-kufi), var(--font-plex), sans-serif;
+  --radius-card: 1rem;
+  --shadow-soft: 0 24px 60px -32px rgb(23 21 58 / 0.45);
+  --shadow-card: 0 1px 2px rgb(23 21 58 / 0.05);
 }
 
 :root {
@@ -38,7 +48,7 @@ html {
 }
 
 body {
-  background: #fff;
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 17px;
@@ -52,12 +62,14 @@ body {
 }
 
 h1, h2, h3 {
+  font-family: var(--font-display);
   text-wrap: balance;
-  line-height: 1.25;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-fuchsia-brand);
+  outline: 2px solid var(--color-saffron);
   outline-offset: 3px;
   border-radius: 8px;
 }
@@ -70,17 +82,14 @@ h1, h2, h3 {
   box-shadow: var(--shadow-card);
 }
 
+/* Kept for old markup: headlines are now one colour (no accented words). */
 .text-gradient {
-  background: linear-gradient(100deg, var(--color-fuchsia-deep), var(--color-fuchsia-brand) 45%, #ec6aa8);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: inherit;
 }
 
+/* Section fade-ups removed: the hero order feed is the page's one motion moment. */
 .reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  opacity: 1;
 }
 .reveal.is-in {
   opacity: 1;
@@ -99,7 +108,7 @@ h1, h2, h3 {
 .skeleton {
   position: relative;
   overflow: hidden;
-  background: #f4edf1;
+  background: #ecebf3;
 }
 .skeleton::after {
   content: "";
@@ -122,4 +131,17 @@ h1, h2, h3 {
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(-2deg); }
   50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+/* Hero order feed: items arrive one after another, once. */
+@keyframes order-in {
+  from { opacity: 0; transform: translateY(-14px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.order-in {
+  opacity: 0;
+  animation: order-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .order-in { opacity: 1; animation: none; }
 }

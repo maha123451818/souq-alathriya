@@ -6,9 +6,8 @@ type Variant = "primary" | "secondary" | "ghost" | "danger";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-fuchsia-brand text-white shadow-[0_10px_30px_-12px_rgb(209_22_111/0.7)] hover:bg-fuchsia-deep",
-  secondary: "bg-white text-ink border border-line hover:border-blush hover:text-fuchsia-deep",
+  primary: "bg-saffron text-night hover:bg-[#eeb456]",
+  secondary: "bg-white text-ink border border-line hover:border-fuchsia-brand hover:text-fuchsia-brand",
   ghost: "text-ink-soft hover:bg-petal hover:text-fuchsia-deep",
   danger: "bg-white text-err border border-red-200 hover:bg-red-50",
 };
@@ -20,7 +19,7 @@ const sizes: Record<Size, string> = {
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", extra?: string) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98]",
+    "inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98]",
     variants[variant],
     sizes[size],
     extra,
@@ -75,20 +74,16 @@ export function DemoBadge({ label = "Demo" }: { label?: string }) {
   );
 }
 
+/** Small context line. Rendered as plain text (no pill) and only where it adds information. */
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <span className={cn("inline-flex items-center gap-2 rounded-full bg-petal px-3.5 py-1 text-sm font-medium text-fuchsia-deep", className)}>
-      <span className="size-1.5 rounded-full bg-fuchsia-brand" aria-hidden />
-      {children}
-    </span>
-  );
+  return <p className={cn("text-[15px] font-medium text-saffron-deep", className)}>{children}</p>;
 }
 
 export function SectionHeading({
   eyebrow,
   title,
   subtitle,
-  align = "center",
+  align = "start",
 }: {
   eyebrow?: string;
   title: string;
@@ -97,8 +92,8 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn("mb-12 max-w-2xl", align === "center" ? "mx-auto text-center" : "")}>
-      {eyebrow && <Eyebrow className="mb-4">{eyebrow}</Eyebrow>}
-      <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-[2.6rem]">{title}</h2>
+      {/* eyebrow intentionally not rendered: the heading carries the section. */}
+      <h2 className="text-[1.9rem] font-bold text-ink sm:text-[2.75rem] sm:leading-[1.25]" data-eyebrow={eyebrow ? "" : undefined}>{title}</h2>
       {subtitle && <p className="mt-4 text-lg text-muted">{subtitle}</p>}
     </div>
   );
@@ -220,7 +215,7 @@ export function Progress({ value, label }: { value: number; label?: string }) {
   const v = Math.max(0, Math.min(100, value));
   return (
     <div className="h-2 w-full overflow-hidden rounded-full bg-petal" role="progressbar" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
-      <div className="h-full rounded-full bg-gradient-to-l from-fuchsia-brand to-[#ec6aa8] transition-[width] duration-700" style={{ width: `${v}%` }} />
+      <div className="h-full rounded-full bg-fuchsia-brand transition-[width] duration-700" style={{ width: `${v}%` }} />
     </div>
   );
 }

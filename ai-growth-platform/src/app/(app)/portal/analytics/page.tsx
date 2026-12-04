@@ -43,8 +43,8 @@ export default async function AnalyticsPage() {
             height={260}
             locale={locale}
             series={[
-              { name: a.visits, values: data.daily.map((d) => d.visits), color: "#d1166f" },
-              { name: a.leads, values: data.daily.map((d) => d.leads), color: "#6f9a7e" },
+              { name: a.visits, values: data.daily.map((d) => d.visits), color: "#2e2a78" },
+              { name: a.leads, values: data.daily.map((d) => d.leads), color: "#e3a23b" },
             ]}
             xLabels={[data.daily[0].date, data.daily[data.daily.length - 1].date]}
           />

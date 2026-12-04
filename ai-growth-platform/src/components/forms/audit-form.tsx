@@ -190,7 +190,6 @@ export function AuditForm({ t, common }: { t: Dictionary["audit"]; common: Dicti
           </Button>
           <Button type="submit" disabled={pending}>
             {pending ? common.sending : step === total - 1 ? common.submit : common.next}
-            {!pending && <Icon name="arrow" className="size-4 rtl:-scale-x-100" />}
           </Button>
         </div>
       </form>

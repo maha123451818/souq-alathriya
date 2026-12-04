@@ -26,7 +26,7 @@ export default async function PricingPage() {
                 <article
                   className={cn(
                     "relative flex h-full flex-col rounded-[2rem] border p-8 transition",
-                    featured ? "border-transparent bg-gradient-to-b from-fuchsia-deep to-fuchsia-brand text-white shadow-[0_30px_80px_-30px_rgb(209_22_111/0.7)] lg:-translate-y-3" : "border-line bg-white",
+                    featured ? "border-transparent bg-gradient-to-b from-fuchsia-deep to-fuchsia-brand text-white shadow-[0_30px_80px_-30px_rgb(46_42_120/0.7)] lg:-translate-y-3" : "border-line bg-white",
                   )}
                 >
                   {featured && <span className="absolute -top-3.5 start-8 rounded-full bg-white px-3 py-1 text-xs font-bold text-fuchsia-deep shadow">{p.popular}</span>}

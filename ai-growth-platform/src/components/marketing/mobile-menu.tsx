@@ -40,17 +40,17 @@ export function MobileMenu({
         aria-controls="mobile-nav"
         aria-label={open ? labels.close : labels.open}
         onClick={() => setOpen((v) => !v)}
-        className="grid size-11 place-items-center rounded-full text-ink hover:bg-petal"
+        className="grid size-11 place-items-center rounded-lg text-white hover:bg-white/10"
       >
         <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
           {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h10" />}
         </svg>
       </button>
       {open && (
-        <div id="mobile-nav" className="fixed inset-x-0 top-18 bottom-0 z-40 overflow-y-auto bg-white px-5 pb-10 pt-4">
+        <div id="mobile-nav" className="fixed inset-x-0 top-18 bottom-0 z-40 overflow-y-auto bg-night px-5 pb-10 pt-4">
           <nav className="grid gap-1">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} className="rounded-2xl px-4 py-3.5 text-lg font-medium text-ink hover:bg-petal">
+              <Link key={l.href} href={l.href} className="rounded-lg border-b border-white/5 px-4 py-3.5 text-lg font-medium text-white hover:bg-white/5">
                 {l.label}
               </Link>
             ))}
@@ -59,7 +59,7 @@ export function MobileMenu({
             <Link href={cta.href} className={buttonClass("primary", "lg", "w-full")}>
               {cta.label}
             </Link>
-            <LocaleSwitch code={locale.code} label={locale.label} className="justify-center" />
+            <LocaleSwitch code={locale.code} label={locale.label} className="justify-center" light />
           </div>
         </div>
       )}

@@ -22,21 +22,21 @@ export async function SiteHeader() {
     : { href: "/login", label: t.nav.login };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-white/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-night/95 text-white backdrop-blur-xl">
       <div className="mx-auto flex h-18 max-w-7xl items-center gap-6 px-5 sm:px-8">
         <Link href="/" className="shrink-0" aria-label={t.nav.home}>
-          <Logo brand={t.common.brand} sub={t.common.brandSub} />
+          <Logo brand={t.common.brand} sub={t.common.brandSub} light />
         </Link>
         <nav aria-label={t.nav.menu} className="hidden flex-1 items-center justify-center gap-1 lg:flex">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="rounded-full px-3 py-2 text-[15px] font-medium text-ink-soft transition hover:bg-petal hover:text-fuchsia-deep">
+            <Link key={l.href} href={l.href} className="rounded-lg px-3 py-2 text-[15px] font-medium text-white/70 transition hover:bg-white/5 hover:text-white">
               {l.label}
             </Link>
           ))}
         </nav>
         <div className="ms-auto hidden items-center gap-2 lg:flex">
-          <LocaleSwitch code={t.common.switchLangCode} label={t.common.switchLang} />
-          <Link href={account.href} className="rounded-full px-3 py-2 text-[15px] font-medium text-ink-soft hover:text-fuchsia-deep">
+          <LocaleSwitch code={t.common.switchLangCode} label={t.common.switchLang} light />
+          <Link href={account.href} className="rounded-lg px-3 py-2 text-[15px] font-medium text-white/80 hover:text-white">
             {account.label}
           </Link>
           <ButtonLink href="/audit" size="md">

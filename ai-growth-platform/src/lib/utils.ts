@@ -8,11 +8,11 @@ export function fill(template: string, vars: Record<string, string | number>) {
 }
 
 export function formatNumber(value: number, locale: string, options?: Intl.NumberFormatOptions) {
-  return new Intl.NumberFormat(locale === "ar" ? "ar-SA" : "en-US", options).format(value);
+  return new Intl.NumberFormat(locale === "ar" ? "ar-SA-u-nu-latn" : "en-US", options).format(value);
 }
 
 export function formatMoney(value: number, locale: string) {
-  return new Intl.NumberFormat(locale === "ar" ? "ar-SA" : "en-US", {
+  return new Intl.NumberFormat(locale === "ar" ? "ar-SA-u-nu-latn" : "en-US", {
     style: "currency",
     currency: "SAR",
     maximumFractionDigits: 0,

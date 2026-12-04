@@ -2,12 +2,12 @@ import type { Dictionary } from "./ar";
 
 export const en: Dictionary = {
   meta: {
-    title: "Numu | AI Sales & Growth Agency",
+    title: "Tatweer | AI Sales & Growth Agency",
     description: "A 30-day sales growth system for stores and brands that sell on Instagram, TikTok and WhatsApp.",
   },
   common: {
-    brand: "Numu",
-    brandSub: "AI Sales & Growth",
+    brand: "Tatweer",
+    brandSub: "تطوير",
     demo: "Demo",
     demoBanner: "Demo mode: the data shown is sample data, not real results.",
     loading: "Loading…",
@@ -74,7 +74,7 @@ export const en: Dictionary = {
     principles: "We never publish an ad or message your customers without your explicit approval.",
   },
   home: {
-    eyebrow: "Sales growth system · 30 days",
+    eyebrow: "A 30-day sales growth program",
     title: "Turn your followers into",
     titleAccent: "repeat sales",
     subtitle:
@@ -82,6 +82,26 @@ export const en: Dictionary = {
     ctaPrimary: "Get a free store audit",
     ctaSecondary: "See the program",
     channels: "We work where your customers buy",
+    feed: {
+      title: "Orders coming in",
+      note: "An example of how orders appear in your dashboard, not client data.",
+      approval: "3 ads waiting for your approval",
+      currency: "SAR",
+      items: [
+        { channel: "Instagram", city: "Jeddah", product: "Royal oud perfume", amount: 349 },
+        { channel: "WhatsApp", city: "Riyadh", product: "Recovered cart: gift set", amount: 520 },
+        { channel: "TikTok", city: "Dammam", product: "Black linen abaya", amount: 410 },
+        { channel: "Snapchat", city: "Makkah", product: "Specialty coffee 1 kg", amount: 185 },
+      ],
+    },
+    rules: {
+      title: "Three commitments we keep",
+      items: [
+        { title: "Nothing goes out without you", body: "Every ad and message comes to you first. Nothing is published until you approve it." },
+        { title: "No invented numbers", body: "Every figure in your dashboard comes from your store or accounts. Examples are marked as examples." },
+        { title: "Your data stays yours", body: "Each store's data is isolated, and integration keys never reach the browser." },
+      ],
+    },
     heroCard: {
       title: "Growth engine",
       phase: "Current phase",

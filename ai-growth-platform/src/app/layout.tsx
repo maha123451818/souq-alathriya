@@ -1,15 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Readex_Pro } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Noto_Kufi_Arabic } from "next/font/google";
 import { getDictionary } from "@/i18n/server";
 import { dirOf } from "@/i18n/config";
 import "./globals.css";
 
-const readex = Readex_Pro({
-  subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-readex",
-  display: "swap",
-});
+// Display: Kufi geometry echoes Gulf shop signage. Text: Plex for long Arabic reading.
+const kufi = Noto_Kufi_Arabic({ subsets: ["arabic", "latin"], weight: ["600", "700", "800"], variable: "--font-kufi", display: "swap" });
+const plex = IBM_Plex_Sans_Arabic({ subsets: ["arabic", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
@@ -20,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#17153A",
   width: "device-width",
   initialScale: 1,
 };
@@ -28,7 +25,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { locale, t } = await getDictionary();
   return (
-    <html lang={locale} dir={dirOf(locale)} className={readex.variable}>
+    <html lang={locale} dir={dirOf(locale)} className={`${kufi.variable} ${plex.variable}`}>
       <body>
         <a
           href="#main"
